@@ -1455,13 +1455,13 @@ img.hero-logo-static {
       'detail_vehiculo': '4x4 vehicle or minibus',
       'detail_cupos': 'Limited spots',
       'exc_tag': 'Full day',
-      'exc_title': 'Cave of Hands',
+      'exc_title': 'Cueva de las Manos',
       'exc_eyebrow': 'UNESCO Heritage',
       'main_h2': 'Ancient Rock Art. <em>UNESCO World Heritage 1999</em>',
       'main_p1': 'On this <strong>full-day excursion</strong>, we visit one of the most important archaeological sites in South America and the world, <strong>declared a UNESCO World Heritage Site in 1999</strong>. It features an enormous collection of rock paintings over 9,300 years old, remarkably well preserved.',
       'main_p2': 'A true journey into our past, experiencing the way our ancestors lived through their rock art. Combined with the breathtaking beauty of the Río Pinturas canyon, this is a truly unique destination.',
       'main_p3': 'Depending on the day of the week, outings include trekking through the Río Pinturas canyon. An absolute MUST-SEE.',
-      'sidebar_wa_msg': 'Hello! I want information about the Cave of Hands excursion',
+      'sidebar_wa_msg': 'Hello! I want information about the Cueva de las Manos excursion',
     },
     pt: {
       'nav_home': 'Início',
@@ -1552,6 +1552,7 @@ img.hero-logo-static {
     var t = pageTranslations[lang] || pageTranslations.es;
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
       var key = el.getAttribute('data-i18n');
+      if (el.hasAttribute('data-name-es')) return;
       if (t[key] !== undefined) el.innerHTML = t[key];
     });
     document.querySelectorAll('[data-i18n-aria-label]').forEach(function(el) {
@@ -1583,7 +1584,7 @@ img.hero-logo-static {
   });
   document.addEventListener('click', function(e) { if (langSwitcher && !langSwitcher.contains(e.target)) closeLangMenu(); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLangMenu(); });
-  applyLang(currentLang);
+  window.setLanguage = applyLang;  applyLang(currentLang);
 })();
 </script>
 
@@ -1756,7 +1757,7 @@ img.hero-logo-static {
 }
 
 </style>
-<script id="zoyi-assistant-script" src="zoyi-assistant.js?v=20261112-4"></script>
+<script id="zoyi-assistant-script" src="zoyi-assistant.js?v=20261126-1"></script>
 
 <script id="zoyen-cta-scroll-motion">
 (function(){
@@ -3036,6 +3037,8 @@ a.cta-btn-g[href*="wa.me"]:hover::before {
   text-shadow: 0 3px 22px rgba(0,0,0,.72), 0 1px 2px rgba(0,0,0,.55) !important;
 }
 </style>
+<script defer src="site-locale-catalog.js"></script>
+<script defer src="site-locale.js"></script>
 </body>
 </html>
 

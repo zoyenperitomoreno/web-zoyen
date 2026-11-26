@@ -1139,7 +1139,7 @@ img.hero-logo-static {
   <div class="page-hero-overlay"></div>
   <div class="page-hero-content">
     <div class="page-hero-eyebrow">Agencia local  Perito Moreno, Santa Cruz</div>
-    <h1 class="page-hero-title">Turismo con <em>alma</em> patagónica</h1>
+    <h1 class="page-hero-title" data-i18n="about_hero">Turismo con <em>alma</em> patagónica</h1>
     <div class="breadcrumb"><a href="index.html">Inicio</a> / <span>Quiénes somos</span></div>
   </div>
 </section>
@@ -1477,10 +1477,10 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 <script id="zoyen-lang-script">
 (function(){
   var navTranslations = {
-    es: { nav_home:'Home', nav_excursiones:'Excursiones', nav_tours:'Tours de Autor', nav_bienestar:'Nuevas Experiencias', nav_ubicación:'Ubicación y Contacto', nav_nosotros:'Quiénes somos', nav_reservar:'Consultar', nav_contact:'Contactarse' },
-    en: { nav_home:'Home', nav_excursiones:'Excursions', nav_tours:'Author Tours', nav_bienestar:'New Experiences', nav_ubicación:'Location & Contact', nav_nosotros:'About Us', nav_reservar:'Consult', nav_contact:'Contact' },
-    pt: { nav_home:'Início', nav_excursiones:'Excursões', nav_tours:'Tours de Autor', nav_bienestar:'Novas Experiências', nav_ubicación:'Localização e Contato', nav_nosotros:'Quem somos', nav_reservar:'Consultar', nav_contact:'Contato' },
-    ko: { nav_home:'홈', nav_excursiones:'투어', nav_tours:'오서 투어', nav_bienestar:'새로운 경험', nav_ubicación:'위치  연처', nav_nosotros:'우리 대해', nav_reservar:'문의하기', nav_contact:'연처' }
+    es: { about_hero:"Turismo con <em>alma</em> patagónica", ft_tagline:"Agencia de Turismo en la Patagonia Argentina.", ft_exc:"Excursiones", ft_contact:"Contacto", ft_nav:"Navegación", nav_home:'Home', nav_excursiones:'Excursiones', nav_tours:'Tours de Autor', nav_bienestar:'Nuevas Experiencias', nav_ubicación:'Ubicación y Contacto', nav_nosotros:'Quiénes somos', nav_reservar:'Consultar', nav_contact:'Contactarse' },
+    en: { about_hero:"Travel with a <em>Patagonian</em> soul", ft_tagline:"Travel agency in Argentine Patagonia.", ft_exc:"Excursions", ft_contact:"Contact", ft_nav:"Navigation", nav_home:'Home', nav_excursiones:'Excursions', nav_tours:'Author Tours', nav_bienestar:'New Experiences', nav_ubicación:'Location & Contact', nav_nosotros:'About Us', nav_reservar:'Consult', nav_contact:'Contact' },
+    pt: { about_hero:"Turismo com <em>alma</em> patagônica", ft_tagline:"Agência de turismo na Patagônia argentina.", ft_exc:"Excursões", ft_contact:"Contato", ft_nav:"Navegação", nav_home:'Início', nav_excursiones:'Excursões', nav_tours:'Tours de Autor', nav_bienestar:'Novas Experiências', nav_ubicación:'Localização e Contato', nav_nosotros:'Quem somos', nav_reservar:'Consultar', nav_contact:'Contato' },
+    ko: { about_hero:"<em>파타고니아</em>의 정신을 담은 여행", ft_tagline:"아르헨티나 파타고니아 여행사입니다.", ft_exc:"투어", ft_contact:"연락처", ft_nav:"메뉴", nav_home:'홈', nav_excursiones:'투어', nav_tours:'오서 투어', nav_bienestar:'새로운 경험', nav_ubicación:'위치  연처', nav_nosotros:'우리 대해', nav_reservar:'문의하기', nav_contact:'연처' }
   };
   var currentLang = localStorage.getItem('zoyen_lang') || 'es';
   var langSwitcher = document.getElementById('langSwitcher');
@@ -1494,6 +1494,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     var t = navTranslations[lang] || navTranslations.es;
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
       var key = el.getAttribute('data-i18n');
+      if (el.hasAttribute('data-name-es')) return;
       if (t[key] !== undefined) el.innerHTML = t[key];
     });
     document.querySelectorAll('[data-i18n-aria-label]').forEach(function(el) {
@@ -1525,7 +1526,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   });
   document.addEventListener('click', function(e) { if (langSwitcher && !langSwitcher.contains(e.target)) closeLangMenu(); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLangMenu(); });
-  applyLang(currentLang);
+  window.setLanguage = applyLang;  applyLang(currentLang);
 })();
 </script>
 
@@ -1559,7 +1560,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     </form>
   </section>
 </div>
-<script id="zoyi-assistant-script" src="zoyi-assistant.js?v=20261112-4"></script>
+<script id="zoyi-assistant-script" src="zoyi-assistant.js?v=20261126-1"></script>
 
 <script id="zoyen-cta-scroll-motion">
 (function(){
@@ -2779,7 +2780,9 @@ a.cta-btn-g[href*="wa.me"]:hover::before {
   body>nav:not(.breadcrumb):not(.mobile-drawer) .nav-logo .z,
   body>nav:not(.breadcrumb):not(.mobile-drawer) .nav-logo .t{font-size:.76rem!important}
 }
-</style></body>
+</style><script defer src="site-locale-catalog.js"></script>
+<script defer src="site-locale.js"></script>
+</body>
 </html>
 
 

@@ -1387,7 +1387,7 @@ img.hero-logo-static {
       'exc_title': 'Parque Nacional Patagônia',
       'exc_eyebrow': 'Parque Nacional Patagônia',
       'main_h2': 'Duas opes de <em>meio dia</em>',
-      'sidebar_wa_msg': 'Olá! Quero informações sobre a excursão Parque Patagônia',
+      'sidebar_wa_msg': 'Olá! Quero informações sobre a excursão Parque Patagonia',
     },
     ko: {
       'nav_home': '홈',
@@ -1437,6 +1437,7 @@ img.hero-logo-static {
     var t = pageTranslations[lang] || pageTranslations.es;
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
       var key = el.getAttribute('data-i18n');
+      if (el.hasAttribute('data-name-es')) return;
       if (t[key] !== undefined) el.innerHTML = t[key];
     });
     document.querySelectorAll('[data-i18n-aria-label]').forEach(function(el) {
@@ -1468,7 +1469,7 @@ img.hero-logo-static {
   });
   document.addEventListener('click', function(e) { if (langSwitcher && !langSwitcher.contains(e.target)) closeLangMenu(); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLangMenu(); });
-  applyLang(currentLang);
+  window.setLanguage = applyLang;  applyLang(currentLang);
 })();
 </script>
 
@@ -1641,7 +1642,7 @@ img.hero-logo-static {
 }
 
 </style>
-<script id="zoyi-assistant-script" src="zoyi-assistant.js?v=20261112-4"></script>
+<script id="zoyi-assistant-script" src="zoyi-assistant.js?v=20261126-1"></script>
 
 <script id="zoyen-cta-scroll-motion">
 (function(){
@@ -2903,6 +2904,8 @@ a.cta-btn-g[href*="wa.me"]:hover::before {
   margin: 1.1rem 0 !important;
 }
 </style>
+<script defer src="site-locale-catalog.js"></script>
+<script defer src="site-locale.js"></script>
 </body>
 </html>
 

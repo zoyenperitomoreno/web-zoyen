@@ -14,9 +14,25 @@
   var waLink   = "https://wa.me/5492974432855";
 
   // -- Flujo guiado de consulta (lead) -------------------------------
-  var consultationText = "Consultar las tarifas vigentes y disponibilidad vía WhatsApp: [[LINK:2974432855 (oficina)|https://wa.me/5492974432855]] · [[LINK:2976238811 (gerencia)|https://wa.me/5492976238811]].";
-  var reservationPolicy = "Para consultar una reserva, comunicate con la oficina por WhatsApp: [[LINK:Consultar por WhatsApp|https://wa.me/5492974432855]]. La oficina te informar\u00e1 las condiciones vigentes de confirmaci\u00f3n, pago, cambios y cancelaciones aplicables a la actividad elegida. Zoyi brinda informaci\u00f3n; las reservas se gestionan directamente con la oficina.";
-  function showReservationPolicy(){ addMessage(reservationPolicy,"bot"); }
+  function consultationText() {
+    var copy = {
+      es: "Consultar las tarifas vigentes y disponibilidad vía WhatsApp: [[LINK:2974432855 (oficina)|https://wa.me/5492974432855]] · [[LINK:2976238811 (gerencia)|https://wa.me/5492976238811]].",
+      en: "Ask about current rates and availability on WhatsApp: [[LINK:2974432855 (office)|https://wa.me/5492974432855]] · [[LINK:2976238811 (management)|https://wa.me/5492976238811]].",
+      pt: "Consulte as tarifas atuais e a disponibilidade pelo WhatsApp: [[LINK:2974432855 (escritório)|https://wa.me/5492974432855]] · [[LINK:2976238811 (gerência)|https://wa.me/5492976238811]].",
+      ko: "현재 요금과 예약 가능 여부는 WhatsApp으로 문의해 주세요. [[LINK:2974432855 (사무실)|https://wa.me/5492974432855]] · [[LINK:2976238811 (관리팀)|https://wa.me/5492976238811]].",
+    };
+    return copy[getLang()] || copy.es;
+  }
+  function reservationPolicy() {
+    var copy = {
+      es: "Para consultar una reserva, comunicate con la oficina por WhatsApp: [[LINK:Consultar por WhatsApp|https://wa.me/5492974432855]]. La oficina te informará las condiciones vigentes de confirmación, pago, cambios y cancelaciones aplicables a la actividad elegida. Zoyi brinda información; las reservas se gestionan directamente con la oficina.",
+      en: "To inquire about a booking, contact the office on WhatsApp: [[LINK:Ask on WhatsApp|https://wa.me/5492974432855]]. The office will explain the confirmation, payment, change and cancellation terms for your chosen activity. Zoyi provides information. The office handles bookings.",
+      pt: "Para consultar uma reserva, fale com o escritório pelo WhatsApp: [[LINK:Consultar pelo WhatsApp|https://wa.me/5492974432855]]. O escritório informa as condições de confirmação, pagamento, alterações e cancelamento da atividade escolhida. Zoyi fornece informações. As reservas são feitas diretamente com o escritório.",
+      ko: "예약 문의는 사무실로 연락해 주세요. [[LINK:WhatsApp으로 문의하기|https://wa.me/5492974432855]]. 사무실에서 선택하신 활동의 예약 확정, 결제, 변경 및 취소 조건을 안내해 드립니다. Zoyi는 정보를 제공하며 예약은 사무실에서 직접 처리합니다.",
+    };
+    return copy[getLang()] || copy.es;
+  }
+  function showReservationPolicy(){ addMessage(reservationPolicy(),"bot"); }
   if(chips) chips.querySelectorAll("button").forEach(function(button){
     if(button.dataset.zoyiChip==="book" || /reserv|booking/i.test(button.textContent)){
       button.textContent="Pol\u00edticas de reserva";
@@ -27,14 +43,18 @@
   var leadDraft = null; // {producto, personas, fecha, nombre, telefono, step}
   var LEAD_STEP = { PERSONAS:"personas", FECHA:"fecha", CONTACTO:"contacto", CONFIRMAR:"confirmar" };
 
-  function getLang(){ return typeof currentLang !== 'undefined' ? currentLang : 'es'; }
+  function getLang(){ return document.documentElement.lang || 'es'; }
+
+  function localize(value) {
+    return window.ZoyenLocale?.translate(value) ?? value;
+  }
 
   var UI = {
     es: {
       greeting: "Hola, soy Zoyi. Puedo responder sobre excursiones, tours, consulta de tarifas por WhatsApp, consulta de disponibilidad, cupos, ubicación e itinerarios. Solo te paso con una persona si me lo pedís.",
       fallback: "Preguntame por fechas, disponibilidad, excursiones, tours, ubicación o reservas.",
       helpFull: "Puedo ayudarte con: fechas disponibles, consulta de tarifas por WhatsApp, cupos, excursiones, tours de autor, ubicación, itinerarios PDF y cómo reservar. Probá: 'fechas para Patagonia Inédita' o '?qué excursión me recomendás'.",
-      humanAns: function(){ return consultationText; },
+      humanAns: function(){ return consultationText(); },
       datesAsk: "¿Sobre qué excursión o tour querés consultar fechas disponibles?",
       datesBase: "La disponibilidad se consulta según la experiencia elegida. En la página de cada experiencia encontrás duración, recorrido e inclusiones.",
       datesExtra: function(p){ return " Para " + p.name + ": " + p.duration + ". " + p.summary; },
@@ -58,7 +78,7 @@
       greeting: "Hi, I\'m Zoyi. I can answer questions about excursions, tours, availability, rates via WhatsApp and itineraries. Just ask!",
       fallback: "Ask me about dates, availability, excursions, tours or bookings.",
       helpFull: "I can help with: available dates, rates via WhatsApp, group sizes, excursions, author tours, location, PDF itineraries and how to book. Try: \'dates for Patagonia Inédita\' or \'which excursion do you recommend\'.",
-      humanAns: function(){ return consultationText; },
+      humanAns: function(){ return consultationText(); },
       datesAsk: "Which excursion or tour would you like to check availability for",
       datesBase: "Bookings allow you to choose any date from today onwards. Real availability is confirmed by date, excursion and group size.",
       datesExtra: function(p){ return " For " + p.name + " capacity is up to " + p.capacity + " people."; },
@@ -66,11 +86,11 @@
       pricesPer: "Tarifas vigentes por WhatsApp.",
       pricesAll: "Tarifas vigentes por WhatsApp.",
       resAnswer: "Tell me which tour or excursion you're interested in and I'll ask for the number of people and a tentative date. We'll wrap up with a summary and continue with Zoyi to confirm price, date and availability.",
-      locAnswer: "Zoyen Turismo is based in Perito Moreno, Santa Cruz, Argentine Patagonia. Excursions depart to Cave of Hands, Parque Nacional Patagonia, Ruta 41, Lake Posadas and Carretera Austral.",
-      compareAnswer: "Short on time Day excursions: Cave of Hands, Marble Chapels and Cathedrals, Ruta 41, Lake Posadas or Parque Nacional Patagonia. Full trip: Unexplored Patagonia (5 days), Unexplored Santa Cruz (8 days, flights not included) or Binational Circuit Santa Cruz/Aysén (8 days). Archaeology: Cave of Hands or Charcamata. Navigation: Marble Chapels and Cathedrals. Scenic: Ruta 41 or Lake Posadas.",
+      locAnswer: "Zoyen Turismo is based in Perito Moreno, Santa Cruz, Argentine Patagonia. Excursions depart to Cueva de las Manos, Parque Nacional Patagonia, Ruta 41, Lake Posadas and Carretera Austral.",
+      compareAnswer: "Short on time Day excursions: Cueva de las Manos, Capillas y Catedrales de Mármol, Ruta 41, Lake Posadas or Parque Nacional Patagonia. Full trip: Patagonia Inédita (5 days), Santa Cruz Inexplorada (8 days, flights not included) or Circuito Binacional Santa Cruz/Aysén (8 days). Archaeology: Cueva de las Manos or Charcamata. Navigation: Capillas y Catedrales de Mármol. Scenic: Ruta 41 or Lake Posadas.",
       wellnessAnswer: "We have a New Experiences line with two proposals: Off Road 4x4 (guided outings with your own vehicle on alternative routes) and Journeys with Purpose (weekend or week-long introspective retreats, with therapies like Reiki, Grounding and Biodecoding). More info at nuevas-experiencias.html.",
       agencyAnswer: "Zoyen Turismo is a local agency from Perito Moreno, Santa Cruz, license 15.625. We design excursions and author tours in Patagonia.",
-      pdfBase: "Downloadable PDF itineraries: Unexplored Patagonia and Binational Circuit Santa Cruz/Aysén. Each page has a download button.",
+      pdfBase: "Downloadable PDF itineraries: Patagonia Inédita and Circuito Binacional Santa Cruz/Aysén. Each page has a download button.",
       pdfProduct: function(p){ return "The PDF itinerary for " + p.name + " can be downloaded from its page."; },
       listExc: "Available day and half-day excursions: ",
       listTours: "Available author tours: ", listToursSuffix: " Both have downloadable PDF itineraries.",
@@ -79,10 +99,10 @@
       kw: { human:["person","human","agent","talk to someone","whatsapp","phone","email","contact"], dates:["date","dates","available","availability","spots","when","calendar"], prices:["price","prices","rate","cost","how much","fee"], book:["book","booking","reserve","reservation","payment","deposit"], location:["location","where","address","perito moreno","santa cruz","how to get"], pdf:["itinerary","pdf","download","program","route"], excursion:["excursion","excursions","day trip","half day"], tour:["tour","tours","author","multi-day","full trip","package"], compare:["recommend","best","difference","compare","which","what should"], wellness:["wellness","yoga","massage"], agency:["zoyen","agency","license","about"] }
     },
     pt: {
-      greeting: "Ol?, sou Zoyi. Posso responder sobre excursões, tours, disponibilidade, tarifas pelo WhatsApp e itinerários. S? me pergunte!",
+      greeting: "Olá, sou Zoyi. Posso responder sobre excursões, tours, disponibilidade, tarifas pelo WhatsApp e itinerários. É só perguntar!",
       fallback: "Me pergunte sobre datas, disponibilidade, preços, excursões, tours ou reservas.",
       helpFull: "Posso ajudar com: datas disponíveis, tarifas pelo WhatsApp, vagas, excursões, tours de autor, localização, itinerários PDF e como reservar.",
-      humanAns: function(){ return consultationText; },
+      humanAns: function(){ return consultationText(); },
       datesAsk: "Sobre qual excursão ou tour você quer consultar disponibilidade",
       datesBase: "As reservas permitem escolher qualquer data a partir de hoje. Disponibilidade confirmada por data, excursão e vagas.",
       datesExtra: function(p){ return " Para " + p.name + " a capacidade ? de até " + p.capacity + " pessoas."; },
@@ -90,11 +110,11 @@
       pricesPer: "Tarifas vigentes por WhatsApp.",
       pricesAll: "Tarifas vigentes por WhatsApp.",
       resAnswer: "Me diga qual tour ou excursão te interessa e vou perguntar a quantidade de pessoas e uma data tentativa. No final, fazemos um resumo e seguimos pelo WhatsApp para confirmar preço, data e disponibilidade.",
-      locAnswer: "Zoyen Turismo fica em Perito Moreno, Santa Cruz, Patagônia Argentina. Excursões partem para Cueva de las Manos, Parque Patagônia, Rota 41, Lago Posadas e Carretera Austral.",
-      compareAnswer: "Com pouco tempo, excursões de dia: Cueva de las Manos, Capelas de Mármore, Rota 41, Lago Posadas ou Parque Patagônia. Viagem completa: Patagônia Inédita (5 dias), Santa Cruz Inexplorada (8 dias, sem voos incluídos) ou Circuito Binacional Santa Cruz/Aysén (8 dias).",
-      wellnessAnswer: "Temos uma linha de Novas Experiências com duas propostas: Off Road 4x4 (saídas com sua própria caminhonete por caminhos alternativos) e Viagens com Sentido (retiros introspectivos de fim de semana ou de uma semana, com terapias como Reiki, Grounding e Biodescodificação). Mais informa??es em nuevas-experiencias.html.",
+      locAnswer: "Zoyen Turismo fica em Perito Moreno, Santa Cruz, Patagônia Argentina. Excursões partem para Cueva de las Manos, Parque Patagonia, Rota 41, Lago Posadas e Carretera Austral.",
+      compareAnswer: "Com pouco tempo, excursões de dia: Cueva de las Manos, Capillas de Mármol, Rota 41, Lago Posadas ou Parque Patagonia. Viagem completa: Patagonia Inédita (5 dias), Santa Cruz Inexplorada (8 dias, sem voos incluídos) ou Circuito Binacional Santa Cruz/Aysén (8 dias).",
+      wellnessAnswer: "Temos uma linha de Novas Experiências com duas propostas: Off Road 4x4 (saídas com sua própria caminhonete por caminhos alternativos) e Viagens com Sentido (retiros introspectivos de fim de semana ou de uma semana, com terapias como Reiki, Grounding e Biodescodificação). Mais informações em nuevas-experiencias.html.",
       agencyAnswer: "Zoyen Turismo é uma agência local de Perito Moreno, Santa Cruz, licença 15.625. Projetamos excursões e tours de autor na Patagônia.",
-      pdfBase: "Tours com PDF para download: Patagônia Inédita e Circuito Binacional Santa Cruz/Aysén. Cada página tem botão de download.",
+      pdfBase: "Tours com PDF para download: Patagonia Inédita e Circuito Binacional Santa Cruz/Aysén. Cada página tem botão de download.",
       pdfProduct: function(p){ return "O PDF de " + p.name + " pode ser baixado na sua página."; },
       listExc: "Excursões de dia e meio dia disponíveis: ",
       listTours: "Tours de autor disponíveis: ", listToursSuffix: " Ambos têm itinerários PDF para download.",
@@ -103,28 +123,28 @@
       kw: { human:["pessoa","humano","agente","falar com alguem","whatsapp","telefone","email","contato"], dates:["data","datas","disponivel","disponibilidade","vagas","quando","calendario"], prices:["preco","precos","tarifa","valor","quanto","custo"], book:["reservar","reserva","sinal","pagamento"], location:["localizacao","onde","endereco","perito moreno","santa cruz","como chegar"], pdf:["itinerario","pdf","baixar","programa"], excursion:["excursao","excursões","passeio","dia inteiro","meio dia"], tour:["tour","tours","autor","varios días","pacote"], compare:["recomenda","melhor","diferenca","comparar","qual"], wellness:["bem-estar","wellness","yoga","massagem"], agency:["zoyen","agencia","licenca","quem sao"] }
     },
     ko: {
-      greeting: "ì•ˆë…•í•˜ì„¸ìš”, ì €ëŠ” Zoyiìž…ë‹ˆë‹¤. íˆ¬ì–´, ì˜ˆì•½ ê°€ëŠ¥ ì—¬ë¶€, ê°€ê²©(ARS), ì¼ì •ì— ëŒ€í•´ ë‹µë³€ë“œë¦´ ìˆ˜ ìžˆìŠµë‹ˆë‹¤. ë¬´ì—‡ì´ë“  ë¬¼ì–´ë³´ì„¸ìš”!",
-      fallback: "ë‚ ì§œ, ê°€ëŠ¥ ì—¬ë¶€, ê°€ê²©, íˆ¬ì–´ ë˜ëŠ” ì˜ˆì•½ì— ëŒ€í•´ ì§ˆë¬¸í•˜ì„¸ìš”.",
-      helpFull: "ë„ì™€ë“œë¦´ ìˆ˜ ìžˆëŠ” ë‚´ìš©: ì˜ˆì•½ ê°€ëŠ¥ ë‚ ì§œ, ARS ê°€ê²©, ì¸ì›, íˆ¬ì–´, ìœ„ì¹˜, PDF ì¼ì • ë° ì˜ˆì•½ ë°©ë²•.",
-      humanAns: function(){ return consultationText; },
-      datesAsk: "ì–´ë–¤ íˆ¬ì–´ì˜ ê°€ëŠ¥ ë‚ ì§œë¥¼ í™•ì¸í•˜ì‹œê² ì–´ìš”",
-      datesBase: "ì˜¤ëŠ˜ë¶€í„° ì›í•˜ëŠ” ë‚ ì§œë¥¼ ì„ íƒí•  ìˆ˜ ìžˆìŠµë‹ˆë‹¤. ì‹¤ì œ ê°€ëŠ¥ ì—¬ë¶€ëŠ” ë‚ ì§œ, íˆ¬ì–´, ì¸ì›ì— ë”°ë¼ í™•ì¸ë©ë‹ˆë‹¤.",
-      datesExtra: function(p){ return " " + p.name + " ì •ì›: ìµœëŒ€ " + p.capacity + "ëª…."; },
-      datesCta: " ë¬¸ì˜í•˜ë ¤ë©´ ì˜ˆì•½ ë²„íŠ¼ì„ ëˆ„ë¥´ê³  íˆ¬ì–´, ì¸ì›, ì˜ˆìƒ ë‚ ì§œë¥¼ ì„ íƒí•˜ì„¸ìš”.",
+      greeting: "안녕하세요, 저는 Zoyi입니다. 투어, 예약 가능 여부, 가격(ARS), 일정에 대해 답변드릴 수 있습니다. 무엇이든 물어보세요!",
+      fallback: "날짜, 가능 여부, 가격, 투어 또는 예약에 대해 질문하세요.",
+      helpFull: "도와드릴 수 있는 내용: 예약 가능 날짜, ARS 가격, 인원, 투어, 위치, PDF 일정 및 예약 방법.",
+      humanAns: function(){ return consultationText(); },
+      datesAsk: "어떤 투어의 가능 날짜를 확인하시겠어요",
+      datesBase: "오늘부터 원하는 날짜를 선택할 수 있습니다. 실제 가능 여부는 날짜, 투어, 인원에 따라 확인됩니다.",
+      datesExtra: function(p){ return " " + p.name + " 정원: 최대 " + p.capacity + "명."; },
+      datesCta: " 문의하려면 예약 버튼을 누르고 투어, 인원, 예상 날짜를 선택하세요.",
       pricesPer: "Tarifas vigentes por WhatsApp.",
       pricesAll: "Tarifas vigentes por WhatsApp.",
-      resAnswer: "ê´€ì‹¬ ìžˆëŠ” íˆ¬ì–´ë‚˜ íˆ¬ì–´ë¥¼ ì•Œë ¤ì£¼ì‹œë©´ ì¸ì›ìˆ˜ì™€ ì˜ˆìƒ ë‚ ì§œë¥¼ ë¬¼ì–´ë³´ê² ìŠµë‹ˆë‹¤. ë§ˆì§€ë§‰ì— ìš”ì•½ì„ ì •ë¦¬í•˜ê³  ì™“ì¸ ì•±ìœ¼ë¡œ ê°€ê²©, ë‚ ì§œ, ì˜ˆì•½ ê°€ëŠ¥ ì—¬ë¶€ë¥¼ í™•ì¸í•©ë‹ˆë‹¤.",
-      locAnswer: "Zoyen TurismoëŠ” ì•„ë¥´í—¨í‹°ë‚˜ íŒŒíƒ€ê³ ë‹ˆì•„ ì‚°íƒ€í¬ë£¨ìŠ¤ì£¼ íŽ˜ë¦¬í†  ëª¨ë ˆë…¸ì— ìžˆìŠµë‹ˆë‹¤. ì¿ ì—ë°” ë° ë¼ìŠ¤ ë§ˆë…¸ìŠ¤, íŒŒíƒ€ê³ ë‹ˆì•„ êµ­ë¦½ê³µì›, 41ë²ˆ ë„ë¡œ, í¬ì‚¬ë‹¤ìŠ¤ í˜¸ìˆ˜, ì¹´ë ˆí…Œë¼ ì•„ìš°ìŠ¤íŠ¸ëž„ë¡œ íˆ¬ì–´ê°€ ì¶œë°œí•©ë‹ˆë‹¤.",
-      compareAnswer: "ì‹œê°„ì´ ë¶€ì¡±í•  ë•Œ ë‹¹ì¼ íˆ¬ì–´: ì¿ ì—ë°” ë° ë¼ìŠ¤ ë§ˆë…¸ìŠ¤, ë§ˆë¸” ì±„í”Œ, 41ë²ˆ ë„ë¡œ, í¬ì‚¬ë‹¤ìŠ¤ í˜¸ìˆ˜ ë˜ëŠ” íŒŒíƒ€ê³ ë‹ˆì•„ êµ­ë¦½ê³µì›. ì „ì²´ ì—¬í–‰: ë¯¸ì§€ì˜ íŒŒíƒ€ê³ ë‹ˆì•„(5ì¼), ë¯¸ì§€ì˜ ì‚°íƒ€í¬ë£¨ìŠ¤(8ì¼, í•­ê³µíŽ¸ í¬í•¨) ë˜ëŠ” ì¹´ë ˆí…Œë¼ ì•„ìš°ìŠ¤íŠ¸ëž„(ë‹¨ì²´ ì¶œë°œ). ê³ ê³ í•™: ì¿ ì—ë°” ë° ë¼ìŠ¤ ë§ˆë…¸ìŠ¤ ë˜ëŠ” ì°¨ë¥´ì¹´ë§ˆíƒ€. í•­í•´: ë§ˆë¸” ì±„í”Œ. ê²½ì¹˜ ë„ë¡œ: 41ë²ˆ ë„ë¡œ ë˜ëŠ” í¬ì‚¬ë‹¤ìŠ¤ í˜¸ìˆ˜.",
-      wellnessAnswer: "ë‘ ê°€ì§€ ìƒˆë¡œìš´ ê²½í—˜ì´ ìžˆìŠµë‹ˆë‹¤: ì˜¤í”„ë¡œë“œ 4x4(ìžì‹ ì˜ ì°¨ëŸ‰ìœ¼ë¡œ ëŒ€ì²´ ê²½ë¡œë¥¼ ë‹¬ë¦¬ëŠ” ê°€ì´ë“œ íˆ¬ì–´)ì™€ ì˜ë¯¸ ìžˆëŠ” ì—¬í–‰(ë ˆì´í‚¤, ê·¸ë¼ìš´ë”©, ë°”ì´ì˜¤ë””ì½”ë”© ê°™ì€ ì¹˜ë£Œë²•ì´ í¬í•¨ëœ ì£¼ë§ ë˜ëŠ” ì¼ì£¼ì¼ê°„ì˜ ë‚´ë©´ ì—¬í–‰ ë¦¬íŠ¸ë¦¿). ìžì„¸í•œ ë‚´ìš©ì€ nuevas-experiencias.htmlì—ì„œ í™•ì¸í•˜ì„¸ìš”.",
-      agencyAnswer: "Zoyen TurismoëŠ” ì‚°íƒ€í¬ë£¨ìŠ¤ì£¼ íŽ˜ë¦¬í†  ëª¨ë ˆë…¸ì˜ í˜„ì§€ ì—¬í–‰ì‚¬ë¡œ, ë©´í—ˆ ë²ˆí˜¸ëŠ” 15.625ìž…ë‹ˆë‹¤. íŒŒíƒ€ê³ ë‹ˆì•„ì—ì„œ íˆ¬ì–´ì™€ ì˜¤ì„œ íˆ¬ì–´ë¥¼ ì„¤ê³„í•©ë‹ˆë‹¤.",
-      pdfBase: "PDF ì¼ì • ë‹¤ìš´ë¡œë“œê°€ ê°€ëŠ¥í•œ íˆ¬ì–´: ë¯¸ì§€ì˜ íŒŒíƒ€ê³ ë‹ˆì•„ì™€ ì¹´ë ˆí…Œë¼ ì•„ìš°ìŠ¤íŠ¸ëž„. ê° íŽ˜ì´ì§€ì— ë‹¤ìš´ë¡œë“œ ë²„íŠ¼ì´ ìžˆìŠµë‹ˆë‹¤.",
-      pdfProduct: function(p){ return p.name + "ì˜ PDF ì¼ì •ì€ í•´ë‹¹ íŽ˜ì´ì§€ì—ì„œ ë‹¤ìš´ë¡œë“œí•  ìˆ˜ ìžˆìŠµë‹ˆë‹¤."; },
-      listExc: "ì´ìš© ê°€ëŠ¥í•œ ë‹¹ì¼ ë° ë°˜ë‚˜ì ˆ íˆ¬ì–´: ",
-      listTours: "ì´ìš© ê°€ëŠ¥í•œ ì˜¤ì„œ íˆ¬ì–´: ", listToursSuffix: " ë‘ íˆ¬ì–´ ëª¨ë‘ PDF ì¼ì • ë‹¤ìš´ë¡œë“œê°€ ê°€ëŠ¥í•©ë‹ˆë‹¤.",
-      verMas: "ë” ë³´ê¸°",
-      capacity: "ëª…",
-      kw: { human:["ì‚¬ëžŒ","ìƒë‹´ì›","ëŒ€í™”","ì—°ë½","whatsapp","ì „í™”","ë©”ì¼","ë¬¸ì˜"], dates:["ë‚ ì§œ","ê°€ëŠ¥","ì˜ˆì•½ê°€ëŠ¥","ì¼ì •","ì–¸ì œ","ìº˜ë¦°ë”"], prices:["ê°€ê²©","ìš”ê¸ˆ","ë¹„ìš©","ì–¼ë§ˆ","ê¸ˆì•¡"], book:["ì˜ˆì•½","ê²°ì œ","ë³´ì¦ê¸ˆ"], location:["ìœ„ì¹˜","ì–´ë””","ì£¼ì†Œ","íŽ˜ë¦¬í†  ëª¨ë ˆë…¸","ì‚°íƒ€í¬ë£¨ìŠ¤","ì˜¤ëŠ” ë°©ë²•"], pdf:["ì¼ì •","pdf","ë‹¤ìš´ë¡œë“œ","í”„ë¡œê·¸ëž¨"], excursion:["íˆ¬ì–´","ë‹¹ì¼","ë°˜ë‚˜ì ˆ"], tour:["ì˜¤ì„œíˆ¬ì–´","ì—¬ëŸ¬ë‚ ","íŒ¨í‚¤ì§€"], compare:["ì¶”ì²œ","ë¹„êµ","ì°¨ì´","ì–´ë–¤","ê°€"], wellness:["ì›°ë‹ˆìŠ¤","ìš”ê°€","ë§ˆì‚¬ì§€"], agency:["ì¡°ì˜Œ","ì—ì´ì „ì‹œ","ë©´í—ˆ"] }
+      resAnswer: "관심 있는 투어나 투어를 알려주시면 인원수와 예상 날짜를 물어보겠습니다. 마지막에 요약을 정리하고 왓츠앱으로 가격, 날짜, 예약 가능 여부를 확인합니다.",
+      locAnswer: "Zoyen Turismo는 아르헨티나 파타고니아 산타크루스주 페리토 모레노에 있습니다. Cueva de las Manos, Parque Nacional Patagonia, 41번 도로, 포사다스 호수, Carretera Austral로 투어가 출발합니다.",
+      compareAnswer: "시간이 부족할 때 당일 투어: Cueva de las Manos, Capillas de Mármol, 41번 도로, 포사다스 호수 또는 Parque Nacional Patagonia. 전체 여행: Patagonia Inédita(5일), Santa Cruz Inexplorada(8일, 항공편 제외) 또는 Circuito Binacional Santa Cruz/Aysén(8일). 고고학: Cueva de las Manos 또는 Charcamata. 항해: Capillas de Mármol. 경치 도로: 41번 도로 또는 포사다스 호수.",
+      wellnessAnswer: "두 가지 새로운 경험이 있습니다: 오프로드 4x4(자신의 차량으로 대체 경로를 달리는 가이드 투어)와 의미 있는 여행(레이키, 그라운딩, 바이오디코딩 같은 치료법이 포함된 주말 또는 일주일간의 내면 여행 리트릿). 자세한 내용은 nuevas-experiencias.html에서 확인하세요.",
+      agencyAnswer: "Zoyen Turismo는 산타크루스주 페리토 모레노의 현지 여행사로, 면허 번호는 15.625입니다. 파타고니아에서 투어와 오서 투어를 설계합니다.",
+      pdfBase: "PDF 일정 다운로드가 가능한 투어: Patagonia Inédita 및 Circuito Binacional Santa Cruz/Aysén. 각 페이지에 다운로드 버튼이 있습니다.",
+      pdfProduct: function(p){ return p.name + "의 PDF 일정은 해당 페이지에서 다운로드할 수 있습니다."; },
+      listExc: "이용 가능한 당일 및 반나절 투어: ",
+      listTours: "이용 가능한 오서 투어: ", listToursSuffix: " 두 투어 모두 PDF 일정 다운로드가 가능합니다.",
+      verMas: "더 보기",
+      capacity: "명",
+      kw: { human:["사람","상담원","대화","연락","whatsapp","전화","메일","문의"], dates:["날짜","가능","예약가능","일정","언제","캘린더"], prices:["가격","요금","비용","얼마","금액"], book:["예약","결제","보증금"], location:["위치","어디","주소","페리토 모레노","산타크루스","오는 방법"], pdf:["일정","pdf","다운로드","프로그램"], excursion:["투어","당일","반나절"], tour:["오서투어","여러날","패키지"], compare:["추천","비교","차이","어떤","가"], wellness:["웰니스","요가","마사지"], agency:["조옌","에이전시","면허"] }
     }
   };
 
@@ -134,7 +154,7 @@
     {id:"posadas", name:"Lago Posadas y Ruta Escénica 41", aliases:["posadas","lago posadas","ruta 41","ruta escénica","ruta escenica","lago","meseta","4x4","lago posada"], duration:"día completo (12 hs)", capacity:14, type:"excursion", summary:"Vuelta a la Meseta por Ruta Escénica 41: 160 km hasta Lago Posadas, recorrido por los lagos y almuerzo picnic incluido con bebida.", includes:"Traslado en 4x4 con chofer/guía y almuerzo picnic con bebida sin alcohol.", url:"excursion-ruta41-lago-posadas.html"},
     {id:"zeballos", name:"Los Antiguos y Ruta Escénica 41", aliases:["zeballos","monte zeballos","ruta 41","ruta escénica 41","ruta escenica 41","los antiguos","antiguos","chacra","chacras"], duration:"día completo", capacity:14, type:"excursion", summary:"Salida por la mañana desde Perito Moreno y Los Antiguos. Desde los 200 m s. n. m. del Lago Buenos Aires hasta el bosque andino patagónico de lengas y ñires por Ruta Escénica 41. Vistas de los Andes, la Meseta del Lago Buenos Aires y Monte Zeballos, estancias ganaderas, paradas y caminatas cortas. Después del almuerzo, visita a La Ascensión, parte del Parque Nacional Patagonia, y a una chacra de fruta fina, dulces y licores locales.", includes:"Traslados con chofer/guía, almuerzo con bebida sin alcohol y visita a chacra en Los Antiguos.", url:"excursion-ruta41-los-antiguos.html"},
     {id:"charcamata", name:"Alero Charcamata", aliases:["charcamata","charca","alero","arte rupestre","pinturas charcamata"], duration:"día completo", capacity:14, type:"excursion", summary:"Arte rupestre de alrededor de 5.000 años. Salida desde Los Antiguos a las 08:00 hs y Perito Moreno a las 09:00 hs.", includes:"Traslado en 4x4 con chofer/guía especializado y vianda para almuerzo.", url:"excursion-alero-charcamata.html"},
-    {id:"parque",   name:"Portal Cañadón Pinturas - Parque Patagonia",  aliases:["parque","parque patagonia","portal canadon","cañadon pinturas","canadon pinturas","canadon","cañadon","can","pinturas","portal","senderos","íŒŒíƒ€ê³ ë‹ˆì•„ ê³µ"], duration:"5/6 hs desde Perito Moreno; aproximadamente 7 hs desde Los Antiguos", capacity:14, type:"excursion", summary:"senderos, fauna, geología y vistas del noroeste de Santa Cruz.", includes:"Traslado en 4x4 o minibús con guía y merienda. No incluye almuerzo.", url:"excursion-parque-patagonia.html"},
+    {id:"parque",   name:"Portal Cañadón Pinturas - Parque Patagonia",  aliases:["parque","parque patagonia","portal canadon","cañadon pinturas","canadon pinturas","canadon","cañadon","can","pinturas","portal","senderos","파타고니아 공"], duration:"5/6 hs desde Perito Moreno; aproximadamente 7 hs desde Los Antiguos", capacity:14, type:"excursion", summary:"senderos, fauna, geología y vistas del noroeste de Santa Cruz.", includes:"Traslado en 4x4 o minibús con guía y merienda. No incluye almuerzo.", url:"excursion-parque-patagonia.html"},
   ];
   var tours = [
     {id:"patagonia", name:"Patagonia Inédita", aliases:["patagonia inedita","patagonia inédita","inedita","inédita","tour patagonia","patagonia profunda"], duration:"5 días / 4 noches", capacity:14, type:"tour", pdf:"assets/pdfs/patagonia-inedita-itinerario.pdf?v=20261111-2", summary:"sale desde Comodoro Rivadavia y recorre Perito Moreno, Cueva de las Manos, Parque Patagonia, Los Antiguos, Ruta Escénica 41 y Capillas y Catedrales de Mármol.", includes:"Traslados desde y hacia el aeropuerto de Comodoro Rivadavia, 4 noches de hotel con desayuno y excursiones full day con todo incluido. No incluye bebidas alcohólicas ni cenas.", url:"patagonia-inedita.html"},
@@ -160,7 +180,7 @@
   applyEditableTourConfigToZoyi();
   var allProducts = excursiones.concat(tours);
 
-  function normalize(t){ return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&middot;|\?/g," ").replace(/[^a-z0-9\s/.-]/g," ").replace(/\s+/g," ").trim(); }
+  function normalize(t){ return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&middot;|\?/g," ").normalize("NFC").replace(/[^\p{L}\p{N}\s/.-]/gu," ").replace(/\s+/g," ").trim(); }
   function money(n){ return "$"+Number(n||0).toLocaleString("es-AR")+" AR p/p"; }
   function escapeHtml(s){
     return String(s||"").replace(/[&<>"']/g,function(c){
@@ -197,7 +217,7 @@
       es:{type:"¿Qué querés consultar?",exc:"Excursiones",tour:"Tours de autor",pickExc:"Elegí una excursión:",pickTour:"Elegí un tour de autor:"},
       en:{type:"What would you like to check",exc:"Excursions",tour:"Author tours",pickExc:"Choose an excursion:",pickTour:"Choose an author tour:"},
       pt:{type:"O que você quer consultar",exc:"Excursões",tour:"Tours de autor",pickExc:"Escolha uma excursão:",pickTour:"Escolha um tour de autor:"},
-      ko:{type:"ë¬´ì—‡ì„ í™•ì¸í•˜ì‹œê² ì–´ìš”",exc:"ë‹¹ì¼ íˆ¬ì–´",tour:"ìž‘ê°€ íˆ¬ì–´",pickExc:"ì—¬í–‰ì„ ì„ íƒí•˜ì„¸ìš”:",pickTour:"íˆ¬ì–´ë¥¼ ì„ íƒí•˜ì„¸ìš”:"}
+      ko:{type:"무엇을 확인하시겠어요",exc:"당일 투어",tour:"작가 투어",pickExc:"여행을 선택하세요:",pickTour:"투어를 선택하세요:"}
     })[lang]||({type:"¿Qué querés consultar?",exc:"Excursiones",tour:"Tours de autor",pickExc:"Elegí una excursión:",pickTour:"Elegí un tour de autor:"});
   }
   function leadCopy(){
@@ -243,17 +263,17 @@
         despuesWa:"Sua consulta foi registrada. Vamos abrir o WhatsApp para fechar a venda e confirmar preço, data e disponibilidade."
       },
       ko:{
-        askPersonas:"ëª‡ ëª…ì´ì‹ ê°€ìš”", personasOptions:["1","2","3","4","5+"],
-        askFecha:"ì˜ˆìƒ ë‚ ì§œê°€ ìžˆìœ¼ì‹ ê°€ìš”", fechaSkip:"ì•„ì§ ëª¨ë¥´ê² ì–´ìš”",
-        fechaPlaceholder:"ëŒ€ëžµì ì¸ ë‚ ì§œë‚˜ ì›”ì„ ìž…ë ¥í•˜ê³  ì „ì†¡í•˜ì„¸ìš”",
-        askContacto:"ì—°ë½ì„ ìœ„í•´ ì´ë¦„ê³¼ ì „í™”ë²ˆí˜¸ë¥¼ ì•Œë ¤ì£¼ì„¸ìš” (ì˜ˆ: í™ê¸¸ë™, 1122334455)",
-        contactoPlaceholder:"ì´ë¦„ê³¼ ì „í™”ë²ˆí˜¸",
-        resumenTitle:"ë¬¸ì˜ ë‚´ìš©ì€ ë‹¤ìŒê³¼ ê°™ìŠµë‹ˆë‹¤:",
-        resumenProducto:"íˆ¬ì–´: ", resumenPersonas:"ì¸ì›: ", resumenFecha:"ì˜ˆìƒ ë‚ ì§œ: ",
-        resumenNombre:"ì´ë¦„: ", resumenTelefono:"ì „í™”ë²ˆí˜¸: ",
-        confirmarBtn:"ì™“ì¸ ì•±ìœ¼ë¡œ ê³„ì†í•˜ê¸° ?", editarBtn:"ë‹¤ì‹œ ì‹œìž‘",
-        waMensaje:function(d){ return "ì•ˆë…•í•˜ì„¸ìš”! "+d.nombre+"ìž…ë‹ˆë‹¤. "+d.producto+"ì— ëŒ€í•´ "+d.personas+"ëª… ê¸°ì¤€ìœ¼ë¡œ ë¬¸ì˜í•˜ê³  ì‹¶ìŠµë‹ˆë‹¤."+(d.fecha ? " ì˜ˆìƒ ë‚ ì§œ: "+d.fecha+".":"")+" ì œ ì™“ì¸ ì•±: "+d.telefono; },
-        despuesWa:"ë¬¸ì˜ê°€ ë“±ë¡ë˜ì—ˆìŠµë‹ˆë‹¤. íŒë§¤ í™•ì •ê³¼ ê°€ê²©, ë‚ ì§œ, ê°€ëŠ¥ ì—¬ë¶€ í™•ì¸ì„ ìœ„í•´ WhatsAppì„ ì—´ì–´ë“œë¦½ë‹ˆë‹¤."
+        askPersonas:"몇 명이신가요", personasOptions:["1","2","3","4","5+"],
+        askFecha:"예상 날짜가 있으신가요", fechaSkip:"아직 모르겠어요",
+        fechaPlaceholder:"대략적인 날짜나 월을 입력하고 전송하세요",
+        askContacto:"연락을 위해 이름과 전화번호를 알려주세요 (예: 홍길동, 1122334455)",
+        contactoPlaceholder:"이름과 전화번호",
+        resumenTitle:"문의 내용은 다음과 같습니다:",
+        resumenProducto:"투어: ", resumenPersonas:"인원: ", resumenFecha:"예상 날짜: ",
+        resumenNombre:"이름: ", resumenTelefono:"전화번호: ",
+        confirmarBtn:"왓츠앱으로 계속하기 ?", editarBtn:"다시 시작",
+        waMensaje:function(d){ return "안녕하세요! "+d.nombre+"입니다. "+d.producto+"에 대해 "+d.personas+"명 기준으로 문의하고 싶습니다."+(d.fecha ? " 예상 날짜: "+d.fecha+".":"")+" 제 왓츠앱: "+d.telefono; },
+        despuesWa:"문의가 등록되었습니다. 판매 확정과 가격, 날짜, 가능 여부 확인을 위해 WhatsApp을 열어드립니다."
       }
     })[lang]||null;
   }
@@ -297,7 +317,7 @@
     var lang=getLang(),ui=UI[lang]||UI.es;
     var p=allProducts.find(function(item){return item.id===id;});
     if(!p)return ui.fallback;
-    if(intent==="prices")return p.name+"\n"+consultationText;
+    if(intent==="prices")return p.name+"\n"+consultationText();
     if(intent==="dates")return availabilityProductAnswer(p,ui);
     return productSummary(p,ui);
   }
@@ -398,7 +418,7 @@
     addMessage(ui.fallback,"bot");
   }
 
-  function priceText(p){ return "Tarifas por WhatsApp"; }
+  function priceText(p){ return localize("Tarifas por WhatsApp"); }
   function formatDateIso(dateText,lang){
     var m=String(dateText||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if(!m) return dateText;
@@ -410,21 +430,21 @@
   function datesTextForProduct(p,ui){
     var dates=getProductDates(p), lang=getLang();
     if(dates.length){
-      return "- Fechas cargadas: " + dates.map(function(d){return formatDateIso(d,lang);}).join(", ") + "\n";
+      return "- " + localize("Fechas cargadas") + ": " + dates.map(function(d){return formatDateIso(d,lang);}).join(", ") + "\n";
     }
     if(p && p.type==="tour"){
-      return "- Fechas cargadas: consultar disponibilidad para una fecha tentativa.\n";
+      return "- " + localize("Fechas cargadas: consultar disponibilidad para una fecha tentativa.") + "\n";
     }
-    return "- Fechas: se coordinan según la fecha tentativa que indiques.\n";
+    return "- " + localize("Fechas: se coordinan según la fecha tentativa que indiques.") + "\n";
   }
   function availabilityProductAnswer(p,ui){
-    var out = "Disponibilidad de " + p.name + ":\n";
-    out += "- Duración: " + p.duration + "\n";
+    var out = localize("Disponibilidad de {name}:").replace("{name}", p.name) + "\n";
+    out += "- " + localize("Duración") + ": " + localize(p.duration) + "\n";
     out += datesTextForProduct(p,ui);
-    out += "- Tarifas: " + consultationText + "\n";
-    out += "- Recorrido: " + p.summary + "\n";
-    if(p.includes) out += "- Incluye: " + p.includes + "\n";
-    out += "Para avanzar: tocá Consultar, elegí esta experiencia, cantidad de personas y una fecha tentativa. Zoyen confirma disponibilidad y condiciones por WhatsApp.";
+    out += "- " + localize("Tarifas") + ": " + consultationText() + "\n";
+    out += "- " + localize("Recorrido") + ": " + localize(p.summary) + "\n";
+    if(p.includes) out += "- " + localize("Incluye") + ": " + localize(p.includes) + "\n";
+    out += localize("Para avanzar: tocá Consultar, elegí esta experiencia, cantidad de personas y una fecha tentativa. Zoyen confirma disponibilidad y condiciones por WhatsApp.");
     var link=productLinkTag(p,ui);
     if(link) out+="\n"+link;
     return out;
@@ -433,11 +453,11 @@
     if(p) return availabilityProductAnswer(p,ui);
     return (ui.datesAsk||"¿Sobre qué excursión o tour querés consultar fechas disponibles?");
   }
-  function productLine(p,ui){ return p.name+": "+p.duration+", "+priceText(p)+", "+p.capacity+(ui ? ui.capacity:" personas")+"."; }
-  function productBullet(p,ui){ return "- "+p.name+"\n  "+p.duration+" - "+priceText(p)+" - "+p.capacity+(ui ? ui.capacity:" personas"); }
+  function productLine(p,ui){ return p.name+": "+localize(p.duration)+", "+priceText(p)+", "+p.capacity+(ui ? ui.capacity:" personas")+"."; }
+  function productBullet(p,ui){ return "- "+p.name+"\n  "+localize(p.duration)+" - "+priceText(p)+" - "+p.capacity+(ui ? ui.capacity:" personas"); }
   function productSummary(p,ui){
-    var out=productBullet(p,ui)+"\n  "+p.summary;
-    if(p.includes) out+="\n  Incluye: "+p.includes;
+    var out=productBullet(p,ui)+"\n  "+localize(p.summary);
+    if(p.includes) out+="\n  " + localize("Incluye") + ": "+localize(p.includes);
     var link=productLinkTag(p,ui);
     if(link) out+="\n"+link;
     return out;
@@ -483,7 +503,7 @@
     });
     return bestScore>=3 ? best : null;
   }
-  function isAsking(q,words){ return words.some(function(w){ var nw=normalize(w); return q.indexOf(nw)!==-1 || searchTokens(q).some(function(t){return closeToken(t,nw);}); }); }
+  function isAsking(q,words){ return words.some(function(w){ var nw=normalize(w); return Boolean(nw) && (q.indexOf(nw)!==-1 || searchTokens(q).some(function(t){return closeToken(t,nw);})); }); }
   function hasSpecificProductMention(raw){
     var q=normalize(raw);
     return allProducts.some(function(p){
@@ -501,8 +521,8 @@
     var p=findProduct(q);
     if(isAsking(q,k.human))    return ui.humanAns();
     if(isAsking(q,k.dates))    return dateAvailabilityAnswer(p,ui);
-    if(isAsking(q,k.prices)) return (p ? p.name+"\n" : "")+consultationText;
-    if(isAsking(q,k.book))     return reservationPolicy;
+    if(isAsking(q,k.prices)) return (p ? p.name+"\n" : "")+consultationText();
+    if(isAsking(q,k.book))     return reservationPolicy();
     if(isAsking(q,k.location)) return ui.locAnswer;
     if(isAsking(q,k.pdf))      return p&&p.pdf ? ui.pdfProduct(p) : ui.pdfBase;
     if(isAsking(q,k.excursion))return p ? productSummary(p,ui) : ui.listExc.trim()+"\n"+excursiones.map(function(x){return productBullet(x,ui);}).join("\n");
@@ -523,7 +543,7 @@
     if(isAsking(reserveQuery,reserveUI.kw.book) || /politica|cancelacion|cambio de fecha/.test(reserveQuery)){ showReservationPolicy(); return; }
     var priceQuery = normalize(val), priceUI = UI[getLang()] || UI.es;
     if(isAsking(priceQuery, priceUI.kw.prices)){
-      addMessage(consultationText,"bot");
+      addMessage(consultationText(),"bot");
       return;
     }
     // Si estamos en medio del flujo guiado, el texto libre responde ese paso puntual
@@ -558,7 +578,7 @@
         showTypeChoices("book");
         return;
       }
-      if(isAsking(q,k.prices)){addMessage(consultationText,"bot");return;}
+      if(isAsking(q,k.prices)){addMessage(consultationText(),"bot");return;}
       if(!p&&isAsking(q,k.dates)){showTypeChoices("dates");return;}
       if(!p&&isAsking(q,k.excursion)){showProductChoices("details","excursion");return;}
       if(!p&&isAsking(q,k.tour)){showProductChoices("details","tour");return;}
@@ -598,7 +618,7 @@
     window.setTimeout(function(){
       if(kind==="book"){ showReservationPolicy(); return; }
       if(kind==="dates"){ showTypeChoices("dates"); return; }
-      if(kind==="prices"){ addMessage(consultationText,"bot"); return; }
+      if(kind==="prices"){ addMessage(consultationText(),"bot"); return; }
       if(kind==="excursion"){ showProductChoices("details","excursion"); return; }
       if(kind==="tour"){ showProductChoices("details","tour"); return; }
       if(kind==="location"){ addMessage((UI[getLang()]||UI.es).locAnswer,"bot"); return; }
@@ -652,6 +672,10 @@
   // Saludo inicial en el idioma activo
   var lang=getLang(), ui=UI[lang]||UI.es;
   addMessage(ui.greeting,"bot");
+  var greeting = messages?.lastElementChild;
+  new MutationObserver(function(){
+    if (greeting?.isConnected) greeting.innerHTML = formatZoyiText((UI[getLang()] || UI.es).greeting);
+  }).observe(document.documentElement, { attributes:true, attributeFilter:["lang"] });
 
   // -- Bubble de presentación --------------------------------------------
   var bubble     = document.getElementById('zoyiBubble');
@@ -662,8 +686,8 @@
   var bubbleTexts = {
     es: '¡Hola! Soy Zoyi, asistente de Zoyen Turismo. ¿Tenés alguna consulta?',
     en: 'Hi! I\'m Zoyi, Zoyen Turismo assistant. Got a question',
-    pt: 'Ol! Sou Zoyi, assistente da Zoyen Turismo. Tem alguma dvida',
-    ko: 'ì•ˆë…•í•˜ì„¸ìš”! ì €ëŠ” Zoyen Turismoì˜ Zoyiìž…ë‹ˆë‹¤. ë¬´ì—‡ì„ ë„ì™€ë“œë¦´ê¹Œìš”'
+    pt: 'Olá! Sou Zoyi, assistente da Zoyen Turismo. Tem alguma dúvida',
+    ko: '안녕하세요! 저는 Zoyen Turismo의 Zoyi입니다. 무엇을 도와드릴까요'
   };
 
   function showBubble() {
