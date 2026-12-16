@@ -105,16 +105,16 @@ body > nav:not(.breadcrumb):not(.mobile-drawer) {
 .page-hero-bg {
   position: absolute; inset: 0;
   background-image: url('assets/capillas-hero-wide.jpg');
-  background-size: cover; background-position: center;
+  background-size: cover; background-position: center; filter: brightness(1.18) contrast(.96) saturate(1.05);
   transform: scale(1.005); animation: heroZoom 12s ease-out forwards;
 }
 @keyframes heroZoom { to { transform: scale(1); } }
-.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(26,20,16,.02) 0%, rgba(26,20,16,.22) 44%, rgba(26,20,16,.52) 100%); }
+.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(26,20,16,0) 0%, rgba(26,20,16,.08) 44%, rgba(26,20,16,.20) 100%); }
 .page-hero-content { position: relative; z-index: 2; padding: 0 4vw; color: var(--cream); animation: fadeUp .9s .3s both; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
 .page-hero-eyebrow { font-size: .88rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--ember); margin-bottom: .8rem; display: inline-flex; align-items: center; gap: 10px; }
 .page-hero-eyebrow::before, .page-hero-eyebrow::after { content: ''; width: 22px; height: 1px; background: var(--ember); }
-.page-hero-title { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 600; line-height: 1.05; text-shadow: 0 2px 20px rgba(26,20,16,.5); }
+.page-hero-title { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 600; line-height: 1.05; text-shadow: 0 2px 20px rgba(26,20,16,.28); }
 .page-hero-title em { font-style: italic; color: var(--sand); }
 .hero-tags { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem; }
 .hero-tag { background: rgba(26,20,16,.6); border: 1px solid rgba(212,119,42,.4); color: var(--dust); padding: .3rem .9rem; border-radius: 1px; font-size: .72rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; backdrop-filter: blur(6px); }
@@ -3533,16 +3533,16 @@ body > nav:not(.breadcrumb):not(.mobile-drawer) {
 .page-hero-bg {
   position: absolute; inset: 0;
   background-image: url('assets/capillas-hero-wide.jpg');
-  background-size: cover; background-position: center;
+  background-size: cover; background-position: center; filter: brightness(1.18) contrast(.96) saturate(1.05);
   transform: scale(1.005); animation: heroZoom 12s ease-out forwards;
 }
 @keyframes heroZoom { to { transform: scale(1); } }
-.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(26,20,16,.02) 0%, rgba(26,20,16,.22) 44%, rgba(26,20,16,.52) 100%); }
+.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(26,20,16,0) 0%, rgba(26,20,16,.08) 44%, rgba(26,20,16,.20) 100%); }
 .page-hero-content { position: relative; z-index: 2; padding: 0 4vw; color: var(--cream); animation: fadeUp .9s .3s both; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
 .page-hero-eyebrow { font-size: .88rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--ember); margin-bottom: .8rem; display: inline-flex; align-items: center; gap: 10px; }
 .page-hero-eyebrow::before, .page-hero-eyebrow::after { content: ''; width: 22px; height: 1px; background: var(--ember); }
-.page-hero-title { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 600; line-height: 1.05; text-shadow: 0 2px 20px rgba(26,20,16,.5); }
+.page-hero-title { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 600; line-height: 1.05; text-shadow: 0 2px 20px rgba(26,20,16,.28); }
 .page-hero-title em { font-style: italic; color: var(--sand); }
 .hero-tags { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem; }
 .hero-tag { background: rgba(26,20,16,.6); border: 1px solid rgba(212,119,42,.4); color: var(--dust); padding: .3rem .9rem; border-radius: 1px; font-size: .72rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; backdrop-filter: blur(6px); }
