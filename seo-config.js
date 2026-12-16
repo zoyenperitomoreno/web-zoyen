@@ -49,10 +49,10 @@ window.ZOYEN_SEO_CONFIG = {
     image: "assets/full_inedita.jpg"
   },
   "carretera-austral.html": {
-    title: "Circuito Binacional Santa Cruz/Aysen | Zoyen Turismo",
-    description: "Circuito Binacional Santa Cruz/Aysen: 8 dias / 7 noches por Perito Moreno, Los Antiguos, Carretera Austral, Cochrane, Puerto Rio Tranquilo y Capillas de Marmol.",
-    keywords: "Circuito Binacional Santa Cruz Aysen, Carretera Austral, Cueva de las Manos, Los Antiguos, Ruta Escenica 41, Cochrane, Puerto Rio Tranquilo, Capillas de Marmol",
-    image: "assets/full_inedita.jpg"
+    title: "Carretera Austral | Zoyen Turismo",
+    description: "Carretera Austral de 8 días / 7 noches por Perito Moreno, Los Antiguos, Cochrane, Puerto Río Tranquilo y Capillas de Mármol.",
+    keywords: "Carretera Austral, tour Patagonia 8 días, Zoyen Turismo, Cueva de las Manos, Los Antiguos, Ruta Escénica 41, Cochrane, Puerto Río Tranquilo, Capillas de Mármol",
+    image: "assets/capillas-hero-wide.jpg"
   },
   "santa-cruz-inexplorada.html": {
     title: "Santa Cruz Inexplorada: Cueva de las Manos y Capillas de Mármol | Zoyen Turismo",
