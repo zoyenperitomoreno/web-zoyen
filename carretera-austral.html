@@ -1041,8 +1041,23 @@ img.hero-logo-static {
 .tarifas-consulta{background:var(--cream,#f5f0e8);color:var(--ink,#1a1410);padding:1.5rem;border:1px solid var(--sand,#c9a96e);border-radius:6px;margin:1.5rem 0}.tarifas-consulta h3{margin:0 0 .8rem;font-size:1.15rem}.tarifas-consulta p{font-size:.9rem;line-height:1.7}.tarifas-botones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}.tarifas-botones a{display:inline-block;background:#256b43;color:#fff;padding:.8rem 1rem;border-radius:4px;text-decoration:none;font-size:.85rem;font-weight:600}.tarifas-botones a:hover{background:#1b5132}@media(max-width:500px){.tarifas-botones{flex-direction:column}.tarifas-botones a{text-align:center}}
 .tarifas-consulta h3,.tarifas-consulta p{color:#1a1410!important}.tarifas-consulta .tarifas-botones a{color:#fff!important;text-decoration:none!important}
 </style>
-<style id="galeria-austral-visible">#galeria-carretera-austral{display:block!important;visibility:visible!important;padding:5rem 4vw;background:var(--fog,#f5f0e8)}#galeria-carretera-austral .galeria-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:3rem}#galeria-carretera-austral .galeria-grid img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:2px;opacity:1;visibility:visible;transform:none!important} @media(max-width:760px){#galeria-carretera-austral .galeria-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}} @media(max-width:480px){#galeria-carretera-austral .galeria-grid{grid-template-columns:1fr!important}}</style>
-</head>
+<style id="galeria-austral-visible">
+#galeria-carretera-austral{display:block!important;visibility:visible!important;padding:5rem 4vw;background:var(--fog,#f5f0e8)}
+#galeria-carretera-austral .galeria-grid{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:16px;margin-top:2.5rem}
+#galeria-carretera-austral .galeria-grid img{display:block!important;flex:0 0 calc((100% - 32px)/3);width:calc((100% - 32px)/3)!important;max-width:calc((100% - 32px)/3)!important;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important;object-position:center 65%;border-radius:4px;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:0 8px 24px rgba(26,20,16,.10);margin:0!important;min-width:0}
+@media(max-width:760px){#galeria-carretera-austral{padding:3rem 5vw}#galeria-carretera-austral .galeria-grid{gap:12px}#galeria-carretera-austral .galeria-grid img{flex-basis:calc((100% - 12px)/2);width:calc((100% - 12px)/2)!important;max-width:calc((100% - 12px)/2)!important}}
+</style>
+<style id="zoyen-intro-layout-v2">
+.tour-intro .tour-intro-inner {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start;}
+.tour-intro-sidebar {display:grid;gap:1.5rem;min-width:0;align-content:start;}
+.tour-intro-sidebar .tour-side-card {position:static;top:auto;margin:0;min-width:0;}
+.tour-intro-sidebar .tour-highlights {margin:0;min-width:0;box-sizing:border-box;}
+.tour-intro-text {min-width:0;}
+.tour-intro-text p {overflow-wrap:break-word;}
+.tour-intro .inc-grid {align-items:stretch;}
+.tour-intro .inc-card {min-width:0;overflow-wrap:break-word;}
+@media(max-width:900px){.tour-intro .tour-intro-inner{grid-template-columns:1fr;gap:2rem;}.tour-intro-sidebar{gap:1.25rem;}}
+</style></head>
 <body>
 
 <!-- NAV -->
@@ -1121,9 +1136,9 @@ img.hero-logo-static {
         <li data-i18n="inc_no_1">A&eacute;reos y traslados no detallados</li><li data-i18n="inc_no_2">Cena en general; se excluye salvo la cena incluida del d&iacute;a 7</li><li data-i18n="inc_no_3">Almuerzo del d&iacute;a 1 y gastos personales</li><li data-i18n="inc_no_4">Excursiones opcionales en Coyhaique y servicios no detallados</li>
       </ul></div></div>
     </div>
-    <aside class="tour-side-card" style="background:transparent;padding:0"><div class="tarifas-consulta"><h3>Consultar tarifas vigentes</h3><p>Consultar las tarifas vigentes vía WhatsApp.</p><div class="tarifas-botones"><a href="https://wa.me/5492974432855?text=Hola%2C%20quisiera%20consultar%20las%20tarifas%20vigentes%20de%20Carretera%20Austral" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div></aside>
+    <div class="tour-intro-sidebar"><div class="tour-highlights reveal reveal-delay"><h3 data-i18n="hl_title">Highlights del tour</h3><ul class="hl-list"><li data-i18n="hl_1"><strong>Perito Moreno</strong> &middot; base de inicio con traslado desde Comodoro Rivadavia y tarde libre.</li><li data-i18n="hl_2"><strong>Confluencia Baker-Neff</strong> &middot; caminata guiada y vistas de uno de los paisajes m&aacute;s fotogr&aacute;ficos del sur.</li><li data-i18n="hl_3"><strong>Cochrane y Caleta Tortel</strong> &middot; recorrido por pasarelas y navegaci&oacute;n a Isla de los Muertos.</li><li data-i18n="hl_4"><strong>Puerto R&iacute;o Tranquilo</strong> &middot; navegaci&oacute;n a las Capillas y Catedrales de M&aacute;rmol.</li><li data-i18n="hl_5"><strong>Laguna San Rafael y Glaciar Exploradores</strong> &middot; jornada completa de excursi&oacute;n.</li><li data-i18n="hl_6"><strong>Cerro Castillo y Coyhaique</strong> &middot; recorrido por la Carretera Austral y almuerzo en la ruta.</li><li data-i18n="hl_7"><strong>D&iacute;a libre en Coyhaique</strong> &middot; compras, paseo o excursi&oacute;n opcional; cena incluida.</li><li data-i18n="hl_8"><strong>Regreso por Paso Huemules</strong> &middot; Ruta 40, almuerzo en R&iacute;o Mayo y una noche en Comodoro Rivadavia.</li></ul></div><aside class="tour-side-card" style="background:transparent;padding:0"><div class="tarifas-consulta"><h3>Consultar tarifas vigentes</h3><p>Consultar las tarifas vigentes vía WhatsApp.</p><div class="tarifas-botones"><a href="https://wa.me/5492974432855?text=Hola%2C%20quisiera%20consultar%20las%20tarifas%20vigentes%20de%20Carretera%20Austral" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div></aside></div>
   </div>
-  <div class="tour-highlights reveal reveal-delay"><h3 data-i18n="hl_title">Highlights del tour</h3><ul class="hl-list"><li data-i18n="hl_1"><strong>Perito Moreno</strong> &middot; base de inicio con traslado desde Comodoro Rivadavia y tarde libre.</li><li data-i18n="hl_2"><strong>Confluencia Baker-Neff</strong> &middot; caminata guiada y vistas de uno de los paisajes m&aacute;s fotogr&aacute;ficos del sur.</li><li data-i18n="hl_3"><strong>Cochrane y Caleta Tortel</strong> &middot; recorrido por pasarelas y navegaci&oacute;n a Isla de los Muertos.</li><li data-i18n="hl_4"><strong>Puerto R&iacute;o Tranquilo</strong> &middot; navegaci&oacute;n a las Capillas y Catedrales de M&aacute;rmol.</li><li data-i18n="hl_5"><strong>Laguna San Rafael y Glaciar Exploradores</strong> &middot; jornada completa de excursi&oacute;n.</li><li data-i18n="hl_6"><strong>Cerro Castillo y Coyhaique</strong> &middot; recorrido por la Carretera Austral y almuerzo en la ruta.</li><li data-i18n="hl_7"><strong>D&iacute;a libre en Coyhaique</strong> &middot; compras, paseo o excursi&oacute;n opcional; cena incluida.</li><li data-i18n="hl_8"><strong>Regreso por Paso Huemules</strong> &middot; Ruta 40, almuerzo en R&iacute;o Mayo y una noche en Comodoro Rivadavia.</li></ul></div>
+  
 </section>
 
 <!-- ITINERARIO -->
@@ -1140,13 +1155,15 @@ img.hero-logo-static {
 </div><aside class="virtual-tour reveal" data-circuito-virtual><img class="virtual-bg" src="assets/circuito-binacional-canadon.jpg" alt="" data-virtual-bg><div class="virtual-content"><div><p class="virtual-kicker">Viaje virtual</p><p class="virtual-copy">Pas&aacute; por cada d&iacute;a del itinerario para proyectar la imagen correspondiente del recorrido.</p></div></div></aside></div></div></section>
 
 <!-- GALERIA -->
-<section class="galeria-section" id="galeria-carretera-austral"><div style="max-width:1100px;margin:0 auto"><p class="eyebrow" data-i18n="gal_eyebrow">Galería de imágenes</p><h2 class="section-title" data-i18n="gal_title">Lo que vas a <em>ver</em></h2><div class="galeria-grid"><img src="assets/carretera-austral-real-01.webp" alt="Carretera Austral — fotografía del viaje 1" loading="lazy" decoding="async">
-<img src="assets/carretera-austral-real-02.webp" alt="Carretera Austral — fotografía del viaje 2" loading="lazy" decoding="async">
-<img src="assets/carretera-austral-real-03.webp" alt="Carretera Austral — fotografía del viaje 3" loading="lazy" decoding="async">
-<img src="assets/carretera-austral-real-04.webp" alt="Carretera Austral — fotografía del viaje 4" loading="lazy" decoding="async">
+<section class="galeria-section" id="galeria-carretera-austral"><div style="max-width:1100px;margin:0 auto"><p class="eyebrow" data-i18n="gal_eyebrow">Galería de imágenes</p><h2 class="section-title" data-i18n="gal_title">Lo que vas a <em>ver</em></h2><div class="galeria-grid">
+<img src="assets/carretera-austral-real-01.webp" alt="Carretera Austral — fotografía del viaje 1" loading="lazy" decoding="async">
 <img src="assets/carretera-austral-real-05.webp" alt="Carretera Austral — fotografía del viaje 5" loading="lazy" decoding="async">
+<img src="assets/carretera-austral-real-03.webp" alt="Carretera Austral — fotografía del viaje 3" loading="lazy" decoding="async">
+<img src="assets/carretera-austral-real-07.webp" alt="Carretera Austral — fotografía del viaje 7" loading="lazy" decoding="async">
 <img src="assets/carretera-austral-real-06.webp" alt="Carretera Austral — fotografía del viaje 6" loading="lazy" decoding="async">
-<img src="assets/carretera-austral-real-07.webp" alt="Carretera Austral — fotografía del viaje 7" loading="lazy" decoding="async"></div></div></section>
+<img src="assets/carretera-austral-real-04.webp" alt="Carretera Austral — fotografía del viaje 4" loading="lazy" decoding="async">
+<img src="assets/carretera-austral-real-02.webp" alt="Carretera Austral — fotografía del viaje 2" loading="lazy" decoding="async">
+</div></div></section>
 
 <!-- CTA -->
 <section class="tour-cta"><div class="reveal"><p class="eyebrow" style="color:var(--sand);display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:.5rem;"><span style="width:22px;height:1px;background:var(--sand);display:inline-block;"></span><span data-i18n="cta_eyebrow">&iquest;Te sum&aacute;s?</span><span style="width:22px;height:1px;background:var(--sand);display:inline-block;"></span></p><h2 data-i18n="cta_title">Reserv&aacute; tu lugar en el <em>Carretera Austral</em></h2><p>Consultar tarifas vigentes y disponibilidad por WhatsApp.</p><div class="cta-btns"><a href="#abrir-zoyi" class="cta-btn-p" onclick="abrirZoyi(); return false;" data-i18n="cta_btn_book">Consultar</a></div></div></section>
