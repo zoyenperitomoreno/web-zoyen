@@ -11,6 +11,14 @@
   var messages = document.getElementById("zoyiMessages");
   var chips    = document.getElementById("zoyiChips");
   if (chips) chips.querySelectorAll('[data-zoyi-chip="prices"]').forEach(function(button){ button.remove(); });
+  // Algunas páginas antiguas solo contienen el texto de los accesos rápidos.
+  if(chips) chips.querySelectorAll("button").forEach(function(button) {
+    if(button.dataset.zoyiChip) return;
+    var actions={"fechas disponibles":"dates","excursiones":"excursion","tours":"tour",
+      "reservas":"book","ubicacion":"location","hablar con una persona":"human"};
+    var action=actions[normalize(button.textContent)];
+    if(action) button.dataset.zoyiChip=action;
+  });
   var waLink   = "https://wa.me/5492974432855";
 
   // -- Flujo guiado de consulta (lead) -------------------------------
