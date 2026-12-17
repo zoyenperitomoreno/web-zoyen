@@ -1060,7 +1060,15 @@ img.hero-logo-static {
 .tour-intro .inc-grid {align-items:stretch;}
 .tour-intro .inc-card {min-width:0;overflow-wrap:break-word;}
 @media(max-width:900px){.tour-intro .tour-intro-inner{grid-template-columns:1fr;gap:2rem;}.tour-intro-sidebar{gap:1.25rem;}}
-</style><style>.tour-dates{font:600 .9rem/1.85 Sora,sans-serif;color:#713b1d;margin:0 0 1rem;padding-bottom:1rem;border-bottom:1px solid #c9a96e;text-wrap:balance}</style></head>
+</style><style>.tour-dates{font:600 .9rem/1.85 Sora,sans-serif;color:#713b1d;margin:0 0 1rem;padding-bottom:1rem;border-bottom:1px solid #c9a96e;text-wrap:balance}</style><style>
+.virtual-tour.baker-neff::before {content:none}
+.virtual-tour.baker-neff::after {background:linear-gradient(0deg,rgba(10,22,26,.68),transparent 29%)}
+.virtual-tour.baker-neff .virtual-bg {object-fit:cover; object-position:54% 54%;filter:none;opacity:1!important}
+.virtual-tour.baker-neff .virtual-copy {background:rgba(22,24,22,.82);color:white;backdrop-filter:none;padding:.68rem .85rem;margin-top:.35rem}
+.virtual-tour.baker-neff .virtual-kicker {color:white;text-shadow:0 1px 4px #18130d}
+@media(max-width:900px){.virtual-tour.baker-neff {height:auto;aspect-ratio:4/3;min-height:260px}.virtual-tour.baker-neff .virtual-content{position:absolute;inset:0}}
+</style>
+</head>
 <body>
 
 <!-- NAV -->
@@ -3215,7 +3223,7 @@ a.cta-btn-g[href*="wa.me"]:hover::before {
     "image": "assets/circuito-binacional-traslado-aeropuerto.jpg"
   },
   {
-    "image": "assets/circuito-binacional-confluencia-baker.jpg"
+    "image": "assets/baker-neff-2027.webp"
   },
   {
     "image": "assets/carretera-austral-real-07.webp"
@@ -3244,13 +3252,25 @@ a.cta-btn-g[href*="wa.me"]:hover::before {
     var days = Array.prototype.slice.call(document.querySelectorAll('.itinerario-list .dia-block'));
     var current = 0;
     var timer;
-
+    var caption=root.querySelector('.virtual-copy'), originalCaption=caption.innerHTML;
     function show(index, manual){
       current = (index + scenes.length) % scenes.length;
       var scene = scenes[current];
       bg.style.opacity = '.45';
       root.style.setProperty('--virtual-bg', 'url("' + scene.image + '")');
-      window.setTimeout(function(){ bg.src = scene.image; bg.style.opacity = '.9'; }, 130);
+      var photo=new Image();
+      photo.onload=function(){
+        if(scenes[current]!==scene)return;
+        var baker=current===1;
+        root.classList.toggle('baker-neff',baker);
+        bg.src=scene.image;
+        bg.style.opacity='.9';
+        if(baker){
+          caption.textContent=({es:'Confluencia Baker–Neff · Imagen ilustrativa',en:'Baker–Neff confluence · Illustrative image',pt:'Confluência Baker–Neff · Imagem ilustrativa',ko:'베이커강과 네프강 합류점 · 참고 이미지'})[document.documentElement.lang] || 'Baker–Neff';
+        }else{caption.innerHTML=originalCaption;}
+      };
+      photo.onerror=function(){bg.style.opacity='.9';};
+      photo.src=scene.image;
       days.forEach(function(dayBlock,i){ dayBlock.classList.toggle('is-virtual-active', i === current); });
       if (manual) restart();
     }
