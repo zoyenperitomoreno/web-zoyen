@@ -49,14 +49,14 @@ window.ZOYEN_SEO_CONFIG = {
     image: "assets/full_inedita.jpg"
   },
   "carretera-austral.html": {
-    title: "Carretera Austral y Patagonia Chilena | Zoyen Turismo",
-    description: "Tour Carretera Austral de Zoyen Turismo por la Patagonia chilena: Chile Chico, Cochrane, Caleta Tortel, Villa O Higgins, Puerto Río Tranquilo y Capillas de Mármol.",
-    keywords: "Carretera Austral, tour Patagonia chilena, Zoyen Turismo, Capillas de Mármol, Puerto Río Tranquilo, Cochrane, Caleta Tortel, Villa O Higgins",
-    image: "assets/full_inedita.jpg"
+    title: "Carretera Austral | Zoyen Turismo",
+    description: "Carretera Austral de 8 días / 7 noches por Perito Moreno, Los Antiguos, Cochrane, Puerto Río Tranquilo y Capillas de Mármol.",
+    keywords: "Carretera Austral, tour Patagonia 8 días, Zoyen Turismo, Cueva de las Manos, Los Antiguos, Ruta Escénica 41, Cochrane, Puerto Río Tranquilo, Capillas de Mármol",
+    image: "assets/capillas-hero-wide.jpg"
   },
   "santa-cruz-inexplorada.html": {
     title: "Santa Cruz Inexplorada: Cueva de las Manos y Capillas de Mármol | Zoyen Turismo",
-    description: "Tour Santa Cruz Inexplorada de Zoyen Turismo: Perito Moreno, Los Antiguos, Cueva de las Manos, Ruta Escénica 41 y Capillas de Mármol con vuelo desde Buenos Aires.",
+    description: "Tour Santa Cruz Inexplorada de Zoyen Turismo: Perito Moreno, Los Antiguos, Cueva de las Manos, Ruta Escenica 41 y Capillas de Marmol. Aereos no incluidos.",
     keywords: "Santa Cruz Inexplorada, Zoyen Turismo, Cueva de las Manos, Capillas de Mármol, Ruta Escénica 41, Los Antiguos, Perito Moreno Santa Cruz",
     image: "assets/zoyen_turismo_patagonia_capillasdemarmol.jpg"
   },
