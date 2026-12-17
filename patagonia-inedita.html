@@ -1870,13 +1870,13 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     </div>
     <div class="zoyi-messages" id="zoyiMessages"></div>
     <div class="zoyi-chip-row" id="zoyiChips">
-      <button class="zoyi-chip" type="button">Fechas disponibles</button>
-      <button class="zoyi-chip" type="button">Excursiones</button>
-      <button class="zoyi-chip" type="button">Tours</button>
+      <button class="zoyi-chip" type="button" data-zoyi-chip="dates">Fechas disponibles</button>
+      <button class="zoyi-chip" type="button" data-zoyi-chip="excursion">Excursiones</button>
+      <button class="zoyi-chip" type="button" data-zoyi-chip="tour">Tours</button>
       
-      <button class="zoyi-chip" type="button">Reservas</button>
-      <button class="zoyi-chip" type="button">Ubicación</button>
-      <button class="zoyi-chip" type="button">Hablar con una persona</button>
+      <button class="zoyi-chip" type="button" data-zoyi-chip="book">Reservas</button>
+      <button class="zoyi-chip" type="button" data-zoyi-chip="location">Ubicación</button>
+      <button class="zoyi-chip" type="button" data-zoyi-chip="human">Hablar con una persona</button>
     </div>    <form class="zoyi-form" id="zoyiForm">
       <input class="zoyi-input" id="zoyiInput" type="text" autocomplete="off" placeholder="Preguntale a Zoyi..." aria-label="Consulta para Zoyi">
       <button class="zoyi-send" type="submit" aria-label="Enviar consulta">
@@ -2012,7 +2012,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 }
 
 </style>
-<script id="zoyi-assistant-script" src="zoyi-assistant.js?v=2027-1"></script>
+<script id="zoyi-assistant-script" src="zoyi-assistant.js?v=2027-2"></script>
 
 <script id="zoyen-cta-scroll-motion">
 (function(){
