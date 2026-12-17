@@ -63,10 +63,10 @@
       pricesAll: "Tarifas vigentes por WhatsApp.",
       resAnswer: "Decime qué tour o excursión te interesa y te voy preguntando cantidad de personas y fecha tentativa. Al final armamos un resumen y seguimos por WhatsApp para confirmar precio, fecha y cupo.",
       locAnswer: "Zoyen Turismo está en Perito Moreno, Santa Cruz, Patagonia Argentina. Salen excursiones a Cueva de las Manos, Parque Patagonia, Ruta 41, Lago Posadas y Carretera Austral.",
-      compareAnswer: "Para poco tiempo: excursiones de día · Cueva de las Manos, Capillas de Mármol, Ruta 41, Lago Posadas o Parque Patagonia. Para viaje completo: Patagonia Inédita (5 días), Santa Cruz Inexplorada (8 días, sin aéreos incluidos) o Circuito Binacional Santa Cruz/Aysén (8 días). Arqueología: Cueva o Charcamata. Navegación: Capillas. Ruta escénica: Ruta 41 o Lago Posadas.",
+      compareAnswer: "Para poco tiempo: excursiones de día · Cueva de las Manos, Capillas de Mármol, Ruta 41, Lago Posadas o Parque Patagonia. Para viaje completo: Patagonia Inédita (5 días), o Carretera Austral (9 días). Arqueología: Cueva o Charcamata. Navegación: Capillas. Ruta escénica: Ruta 41 o Lago Posadas.",
       wellnessAnswer: "Tenemos una línea de Nuevas Experiencias con dos propuestas: Off Road 4x4 (salidas con tu propia camioneta por caminos alternativos) y Viajes con Sentido (retiros introspectivos de fin de semana o una semana, con terapias como Reiki, Grounding y Biodescodificación). Más info en nuevas-experiencias.html.",
       agencyAnswer: "Zoyen Turismo es una agencia local de Perito Moreno, Santa Cruz, legajo 15.625. Diseña excursiones y tours de autor en Patagonia.",
-      pdfBase: "Los tours con PDF descargable son Patagonia Inédita y Circuito Binacional Santa Cruz/Aysén. En cada página hay un botón de descarga.",
+      pdfBase: "Los tours con PDF descargable son Patagonia Inédita y Carretera Austral. En cada página hay un botón de descarga.",
       pdfProduct: function(p){ return "El itinerario PDF de " + p.name + " se descarga desde su página."; },
       listExc: "Excursiones de día o medio día disponibles: ",
       listTours: "Tours de autor disponibles: ", listToursSuffix: " Ambos tienen itinerario PDF descargable.",
@@ -87,10 +87,10 @@
       pricesAll: "Tarifas vigentes por WhatsApp.",
       resAnswer: "Tell me which tour or excursion you're interested in and I'll ask for the number of people and a tentative date. We'll wrap up with a summary and continue with Zoyi to confirm price, date and availability.",
       locAnswer: "Zoyen Turismo is based in Perito Moreno, Santa Cruz, Argentine Patagonia. Excursions depart to Cueva de las Manos, Parque Nacional Patagonia, Ruta 41, Lake Posadas and Carretera Austral.",
-      compareAnswer: "Short on time Day excursions: Cueva de las Manos, Capillas y Catedrales de Mármol, Ruta 41, Lake Posadas or Parque Nacional Patagonia. Full trip: Patagonia Inédita (5 days), Santa Cruz Inexplorada (8 days, flights not included) or Circuito Binacional Santa Cruz/Aysén (8 days). Archaeology: Cueva de las Manos or Charcamata. Navigation: Capillas y Catedrales de Mármol. Scenic: Ruta 41 or Lake Posadas.",
+      compareAnswer: "Short on time Day excursions: Cueva de las Manos, Capillas y Catedrales de Mármol, Ruta 41, Lake Posadas or Parque Nacional Patagonia. Full trip: Patagonia Inédita (5 days), or Carretera Austral (9 days). Archaeology: Cueva de las Manos or Charcamata. Navigation: Capillas y Catedrales de Mármol. Scenic: Ruta 41 or Lake Posadas.",
       wellnessAnswer: "We have a New Experiences line with two proposals: Off Road 4x4 (guided outings with your own vehicle on alternative routes) and Journeys with Purpose (weekend or week-long introspective retreats, with therapies like Reiki, Grounding and Biodecoding). More info at nuevas-experiencias.html.",
       agencyAnswer: "Zoyen Turismo is a local agency from Perito Moreno, Santa Cruz, license 15.625. We design excursions and author tours in Patagonia.",
-      pdfBase: "Downloadable PDF itineraries: Patagonia Inédita and Circuito Binacional Santa Cruz/Aysén. Each page has a download button.",
+      pdfBase: "Downloadable PDF itineraries: Patagonia Inédita and Carretera Austral. Each page has a download button.",
       pdfProduct: function(p){ return "The PDF itinerary for " + p.name + " can be downloaded from its page."; },
       listExc: "Available day and half-day excursions: ",
       listTours: "Available author tours: ", listToursSuffix: " Both have downloadable PDF itineraries.",
@@ -111,10 +111,10 @@
       pricesAll: "Tarifas vigentes por WhatsApp.",
       resAnswer: "Me diga qual tour ou excursão te interessa e vou perguntar a quantidade de pessoas e uma data tentativa. No final, fazemos um resumo e seguimos pelo WhatsApp para confirmar preço, data e disponibilidade.",
       locAnswer: "Zoyen Turismo fica em Perito Moreno, Santa Cruz, Patagônia Argentina. Excursões partem para Cueva de las Manos, Parque Patagonia, Rota 41, Lago Posadas e Carretera Austral.",
-      compareAnswer: "Com pouco tempo, excursões de dia: Cueva de las Manos, Capillas de Mármol, Rota 41, Lago Posadas ou Parque Patagonia. Viagem completa: Patagonia Inédita (5 dias), Santa Cruz Inexplorada (8 dias, sem voos incluídos) ou Circuito Binacional Santa Cruz/Aysén (8 dias).",
+      compareAnswer: "Com pouco tempo, excursões de dia: Cueva de las Manos, Capillas de Mármol, Rota 41, Lago Posadas ou Parque Patagonia. Viagem completa: Patagonia Inédita (5 dias), ou Carretera Austral (9 dias).",
       wellnessAnswer: "Temos uma linha de Novas Experiências com duas propostas: Off Road 4x4 (saídas com sua própria caminhonete por caminhos alternativos) e Viagens com Sentido (retiros introspectivos de fim de semana ou de uma semana, com terapias como Reiki, Grounding e Biodescodificação). Mais informações em nuevas-experiencias.html.",
       agencyAnswer: "Zoyen Turismo é uma agência local de Perito Moreno, Santa Cruz, licença 15.625. Projetamos excursões e tours de autor na Patagônia.",
-      pdfBase: "Tours com PDF para download: Patagonia Inédita e Circuito Binacional Santa Cruz/Aysén. Cada página tem botão de download.",
+      pdfBase: "Tours com PDF para download: Patagonia Inédita e Carretera Austral. Cada página tem botão de download.",
       pdfProduct: function(p){ return "O PDF de " + p.name + " pode ser baixado na sua página."; },
       listExc: "Excursões de dia e meio dia disponíveis: ",
       listTours: "Tours de autor disponíveis: ", listToursSuffix: " Ambos têm itinerários PDF para download.",
@@ -135,10 +135,10 @@
       pricesAll: "Tarifas vigentes por WhatsApp.",
       resAnswer: "관심 있는 투어나 투어를 알려주시면 인원수와 예상 날짜를 물어보겠습니다. 마지막에 요약을 정리하고 왓츠앱으로 가격, 날짜, 예약 가능 여부를 확인합니다.",
       locAnswer: "Zoyen Turismo는 아르헨티나 파타고니아 산타크루스주 페리토 모레노에 있습니다. Cueva de las Manos, Parque Nacional Patagonia, 41번 도로, 포사다스 호수, Carretera Austral로 투어가 출발합니다.",
-      compareAnswer: "시간이 부족할 때 당일 투어: Cueva de las Manos, Capillas de Mármol, 41번 도로, 포사다스 호수 또는 Parque Nacional Patagonia. 전체 여행: Patagonia Inédita(5일), Santa Cruz Inexplorada(8일, 항공편 제외) 또는 Circuito Binacional Santa Cruz/Aysén(8일). 고고학: Cueva de las Manos 또는 Charcamata. 항해: Capillas de Mármol. 경치 도로: 41번 도로 또는 포사다스 호수.",
+      compareAnswer: "시간이 부족할 때 당일 투어: Cueva de las Manos, Capillas de Mármol, 41번 도로, 포사다스 호수 또는 Parque Nacional Patagonia. 전체 여행: Patagonia Inédita(5일), 또는 Carretera Austral(9일). 고고학: Cueva de las Manos 또는 Charcamata. 항해: Capillas de Mármol. 경치 도로: 41번 도로 또는 포사다스 호수.",
       wellnessAnswer: "두 가지 새로운 경험이 있습니다: 오프로드 4x4(자신의 차량으로 대체 경로를 달리는 가이드 투어)와 의미 있는 여행(레이키, 그라운딩, 바이오디코딩 같은 치료법이 포함된 주말 또는 일주일간의 내면 여행 리트릿). 자세한 내용은 nuevas-experiencias.html에서 확인하세요.",
       agencyAnswer: "Zoyen Turismo는 산타크루스주 페리토 모레노의 현지 여행사로, 면허 번호는 15.625입니다. 파타고니아에서 투어와 오서 투어를 설계합니다.",
-      pdfBase: "PDF 일정 다운로드가 가능한 투어: Patagonia Inédita 및 Circuito Binacional Santa Cruz/Aysén. 각 페이지에 다운로드 버튼이 있습니다.",
+      pdfBase: "PDF 일정 다운로드가 가능한 투어: Patagonia Inédita 및 Carretera Austral. 각 페이지에 다운로드 버튼이 있습니다.",
       pdfProduct: function(p){ return p.name + "의 PDF 일정은 해당 페이지에서 다운로드할 수 있습니다."; },
       listExc: "이용 가능한 당일 및 반나절 투어: ",
       listTours: "이용 가능한 오서 투어: ", listToursSuffix: " 두 투어 모두 PDF 일정 다운로드가 가능합니다.",
@@ -157,9 +157,8 @@
     {id:"parque",   name:"Portal Cañadón Pinturas - Parque Patagonia",  aliases:["parque","parque patagonia","portal canadon","cañadon pinturas","canadon pinturas","canadon","cañadon","can","pinturas","portal","senderos","파타고니아 공"], duration:"5/6 hs desde Perito Moreno; aproximadamente 7 hs desde Los Antiguos", capacity:14, type:"excursion", summary:"senderos, fauna, geología y vistas del noroeste de Santa Cruz.", includes:"Traslado en 4x4 o minibús con guía y merienda. No incluye almuerzo.", url:"excursion-parque-patagonia.html"},
   ];
   var tours = [
-    {id:"patagonia", name:"Patagonia Inédita", aliases:["patagonia inedita","patagonia inédita","inedita","inédita","tour patagonia","patagonia profunda"], duration:"5 días / 4 noches", capacity:14, type:"tour", pdf:"assets/pdfs/patagonia-inedita-itinerario.pdf?v=20261111-2", summary:"sale desde Comodoro Rivadavia y recorre Perito Moreno, Cueva de las Manos, Parque Patagonia, Los Antiguos, Ruta Escénica 41 y Capillas y Catedrales de Mármol.", includes:"Traslados desde y hacia el aeropuerto de Comodoro Rivadavia, 4 noches de hotel con desayuno y excursiones full day con todo incluido. No incluye bebidas alcohólicas ni cenas.", url:"patagonia-inedita.html"},
-    {id:"carretera", name:"Circuito Binacional Santa Cruz/Aysén", aliases:["circuito binacional","santa cruz aysén","carretera austral","austral","aysén","cochrane","puerto río tranquilo","los antiguos","ruta 41","ruta escénica 41","cueva de las manos","capillas de mármol"], duration:"8 días / 7 noches", capacity:16, type:"tour", pdf:"assets/pdfs/carretera-austral-itinerario.pdf?v=20261111-2", summary:"8 días / 7 noches por Santa Cruz y Aysén: Perito Moreno, Cueva de las Manos, Los Antiguos, Ruta Escénica 41, Carretera Austral, Cochrane, Puerto Río Tranquilo y navegación a Capillas y Catedrales de Mármol.", includes:"Traslados en minibús desde y hacia el aeropuerto; 3 noches en Perito Moreno, 1 en Cochrane, 1 en Puerto Río Tranquilo y 2 en Los Antiguos, con desayuno. Excursiones a Cueva de las Manos y Ruta Escénica 41, recorridos por Carretera Austral y navegación a Capillas y Catedrales de Mármol. Almuerzos durante las actividades. No incluye almuerzos en días libres, cenas ni bebidas extra o alcohólicas.", url:"carretera-austral.html"},
-    {id:"circuito_binacional", name:"Santa Cruz Inexplorada", aliases:["santa cruz inexplorada","santa cruz inexplorado","inexplorada","inexplorado","patagonia inexplorada","los antiguos","cueva de las manos"], duration:"8 días / 7 noches", capacity:16, type:"tour", summary:"8 días / 7 noches: 3 noches en Perito Moreno y 4 en Los Antiguos, con excursiones full day a Cueva de las Manos, Capillas y Catedrales de Mármol, Ruta Escénica 41 y chacra. Aéreos no incluidos.", includes:"Traslados desde y hacia Aeropuerto de Perito Moreno, alojamiento con desayuno y excursiones full day con almuerzo y bebida sin alcohol. No incluye aéreos, cenas ni bebidas alcohólicas. Consultar vuelos y opción de llegada a Comodoro Rivadavia.", url:"santa-cruz-inexplorada.html"}
+    {"id": "patagonia", "name": "Patagonia Inédita", "aliases": ["patagonia inedita", "inedita", "tour patagonia", "파타고니아 인에디타"], "duration": "5 días / 4 noches", "type": "tour", "pdf": "assets/pdfs/patagonia-inedita-itinerario.pdf?v=2027-1", "summary": "Desde el aeropuerto de Comodoro Rivadavia viajamos en minibús a Perito Moreno para recorrer el noroeste de Santa Cruz y cruzar a Chile.", "includes": "Recepción en el aeropuerto de Comodoro Rivadavia, minibús privado a Perito Moreno y traslado al aeropuerto al finalizar. 4 noches con desayuno en Perito Moreno o Los Antiguos. Hoteles Cueva de las Manos, Americano o Mirador Uendeunk, según disponibilidad. Cueva de las Manos y Parque Patagonia con entrada y vianda. Los Antiguos, Ruta Escénica 41 y Estancia La Ascensión. Navegación a las Capillas y Catedrales de Mármol en Chile. Guía especializado y todos los almuerzos, en restaurante o con vianda según el recorrido.", "url": "patagonia-inedita.html"},
+    {"id": "carretera", "name": "Carretera Austral", "aliases": ["carretera austral", "austral", "aysén", "cochrane", "puerto río tranquilo", "caleta tortel", "coyhaique", "circuito binacional", "카레테라 아우스트랄"], "duration": "9 días / 8 noches", "type": "tour", "pdf": "assets/pdfs/carretera-austral-itinerario.pdf?v=2027-1", "summary": "Desde Comodoro Rivadavia cruzamos a Chile por Chile Chico. El recorrido une Cochrane, Caleta Tortel, Puerto Río Tranquilo y Coyhaique antes del regreso por Paso Huemules.", "includes": "Traslados con chofer y guía desde y hasta el aeropuerto de Comodoro Rivadavia, incluidos los traslados a las navegaciones. Guías locales y navegación a Isla de los Muertos. Excursión de día completo a Laguna San Rafael y Glaciar Exploradores. Navegación a las Capillas y Catedrales de Mármol. 7 almuerzos con plato principal, postre y bebida sin alcohol. 8 noches en hotel o cabaña con baño privado y desayuno.", "url": "carretera-austral.html"},
   ];
   function applyEditableTourConfigToZoyi() {
     var cfg = {};
@@ -171,11 +170,30 @@
     };
     tours.forEach(function(t){
       var src = cfg[map[t.id]];
-      if(!src) return;
+      if(!src || programs[t.id]) return;
       if(src.name) t.name = src.name;
       if(src.duration) t.duration = src.duration;
       if(Number(src.capacity) > 0) t.capacity = Number(src.capacity);
     });
+  }
+  var programs = {
+  "patagonia": {
+    "es": "Patagonia Inédita · 5 días / 4 noches\nSalidas 2027 · 19–23 FEB · 24–28 FEB · 5–9 MAR · 15–19 MAR · 17–21 ABR\nDesde el aeropuerto de Comodoro Rivadavia viajamos en minibús a Perito Moreno para recorrer el noroeste de Santa Cruz y cruzar a Chile.\nGuía especializado y todos los almuerzos, en restaurante o con vianda según el recorrido. 4 noches con desayuno en Perito Moreno o Los Antiguos. Hoteles Cueva de las Manos, Americano o Mirador Uendeunk, según disponibilidad.\nAntes de comprar los pasajes, confirmá con Zoyen el aeropuerto de regreso.\nNo incluye aéreos.",
+    "en": "Patagonia Inédita · 5 days / 4 nights\n2027 departures · 19–23 FEB · 24–28 FEB · 5–9 MAR · 15–19 MAR · 17–21 APR\nFrom Comodoro Rivadavia airport we head to Perito Moreno to explore northwestern Santa Cruz and cross into Chile.\nSpecialist guide and all lunches, packed or in restaurants. 4 nights with breakfast in Perito Moreno or Los Antiguos at Cueva de las Manos, Americano or Mirador Uendeunk, subject to availability.\nConfirm your departure airport with Zoyen before buying flights.\nFlights not included.",
+    "pt": "Patagonia Inédita · 5 dias / 4 noites\nSaídas 2027 · 19–23 FEB · 24–28 FEB · 5–9 MAR · 15–19 MAR · 17–21 ABR\nDo aeroporto de Comodoro Rivadavia seguimos a Perito Moreno para explorar o noroeste de Santa Cruz e cruzar para o Chile.\nGuia especializado e todos os almoços, em restaurante ou para viagem. 4 noites com café da manhã em Perito Moreno ou Los Antiguos nos hotéis Cueva de las Manos, Americano ou Mirador Uendeunk, conforme disponibilidade.\nConfirme o aeroporto de volta com a Zoyen antes de comprar as passagens.\nVoos não incluídos.",
+    "ko": "Patagonia Inédita · 5일 / 4박\n2027년 출발일 · 2월 19–23일 · 2월 24–28일 · 3월 5–9일 · 3월 15–19일 · 4월 17–21일\n코모도로 리바다비아 공항에서 페리토 모레노로 이동해 산타크루스 북서부와 칠레를 여행합니다.\n전문 가이드와 매일 점심 식사 또는 도시락. 페리토 모레노 또는 로스 안티구오스에서 조식 포함 4박. 예약 상황에 따라 Cueva de las Manos, Americano 또는 Mirador Uendeunk에 숙박합니다.\n항공권 구매 전에 Zoyen에 귀국편 공항을 확인하세요.\n항공권 불포함."
+  },
+  "carretera": {
+    "es": "Carretera Austral · 9 días / 8 noches\nSalidas 2027 · 15–23 MAR · 9–17 ABR\nDesde Comodoro Rivadavia cruzamos a Chile por Chile Chico. El recorrido une Cochrane, Caleta Tortel, Puerto Río Tranquilo y Coyhaique antes del regreso por Paso Huemules.\n8 noches en hotel o cabaña con baño privado y desayuno. 7 almuerzos con plato principal, postre y bebida sin alcohol.\nCenas de los días 1 a 6 y 8. Consultá por la del día 7.\nNo incluye aéreos.",
+    "en": "Carretera Austral · 9 days / 8 nights\n2027 departures · 15–23 MAR · 9–17 APR\nFrom Comodoro Rivadavia, cross into Chile via Chile Chico. Visit Cochrane, Caleta Tortel, Puerto Río Tranquilo and Coyhaique before returning via Paso Huemules.\n8 nights in hotels or cabins with private bathrooms and breakfast. 7 lunches with a main course, dessert and a soft drink.\nDinner on days 1–6 and 8. Check day 7 with Zoyen.\nFlights not included.",
+    "pt": "Carretera Austral · 9 dias / 8 noites\nSaídas 2027 · 15–23 MAR · 9–17 ABR\nSaída de Comodoro Rivadavia rumo a Chile Chico, Cochrane, Caleta Tortel, Puerto Río Tranquilo e Coyhaique. Retorno pelo Paso Huemules.\n8 noites em hotel ou cabana com banheiro privativo e café da manhã. 7 almoços com prato principal, sobremesa e bebida sem álcool.\nJantares dos dias 1 a 6 e 8. Consulte sobre o dia 7.\nVoos não incluídos.",
+    "ko": "Carretera Austral · 9일 / 8박\n2027년 출발일 · 3월 15–23일 · 4월 9–17일\n코모도로 리바다비아에서 칠레 치코를 거쳐 코크란, 칼레타 토르텔, 푸에르토 리오 트란킬로와 코이아이케를 방문하고 우에물레스 국경으로 돌아옵니다.\n전용 욕실과 조식이 포함된 호텔 또는 캐빈 8박. 점심 7회 제공. 메인 요리, 디저트 및 무알코올 음료 포함.\n1~6일차 및 8일차 저녁 식사. 7일차는 문의하세요.\n항공권 불포함."
+  }
+};
+  function programAnswer(p,ui) {
+    var copy = programs[p.id];
+    return (copy[getLang()] || copy.es) + "\n" + productLinkTag(p,ui) +
+      " · [[LINK:PDF 2027|" + p.pdf + "]]\n" + consultationText();
   }
   applyEditableTourConfigToZoyi();
   var allProducts = excursiones.concat(tours);
@@ -438,6 +456,7 @@
     return "- " + localize("Fechas: se coordinan según la fecha tentativa que indiques.") + "\n";
   }
   function availabilityProductAnswer(p,ui){
+    if(programs[p.id]) return programAnswer(p,ui);
     var out = localize("Disponibilidad de {name}:").replace("{name}", p.name) + "\n";
     out += "- " + localize("Duración") + ": " + localize(p.duration) + "\n";
     out += datesTextForProduct(p,ui);
@@ -453,9 +472,10 @@
     if(p) return availabilityProductAnswer(p,ui);
     return (ui.datesAsk||"¿Sobre qué excursión o tour querés consultar fechas disponibles?");
   }
-  function productLine(p,ui){ return p.name+": "+localize(p.duration)+", "+priceText(p)+", "+p.capacity+(ui ? ui.capacity:" personas")+"."; }
-  function productBullet(p,ui){ return "- "+p.name+"\n  "+localize(p.duration)+" - "+priceText(p)+" - "+p.capacity+(ui ? ui.capacity:" personas"); }
+  function productLine(p,ui){ if(programs[p.id]) return (programs[p.id][getLang()] || programs[p.id].es).split("\n")[0]; return p.name+": "+localize(p.duration)+", "+priceText(p)+", "+p.capacity+(ui ? ui.capacity:" personas")+"."; }
+  function productBullet(p,ui){ if(programs[p.id]) return (programs[p.id][getLang()] || programs[p.id].es).split("\n")[0]; return "- "+p.name+"\n  "+localize(p.duration)+" - "+priceText(p)+" - "+p.capacity+(ui ? ui.capacity:" personas"); }
   function productSummary(p,ui){
+    if(programs[p.id]) return programAnswer(p,ui);
     var out=productBullet(p,ui)+"\n  "+localize(p.summary);
     if(p.includes) out+="\n  " + localize("Incluye") + ": "+localize(p.includes);
     var link=productLinkTag(p,ui);
@@ -539,6 +559,12 @@
     if(!val)return;
     addMessage(val,"user");
     if(input)input.value="";
+    var query = normalize(val);
+    var match = /carretera austral|카레테라 아우스트랄|patagonia inedita|파타고니아 인에디타/.test(query);
+    if(match && !/reserv|book|cancel|pre[cç]|tarif|price|cost|contact|human|전화|예약|요금/.test(query)){
+      var selected = tours.find(function(t){return t.id === (/austral|아우스트랄/.test(query) ? "carretera" : "patagonia");});
+      if(selected){addMessage(programAnswer(selected,UI[getLang()]||UI.es),"bot");return;}
+    }
     var reserveQuery=normalize(val), reserveUI=UI[getLang()]||UI.es;
     if(isAsking(reserveQuery,reserveUI.kw.book) || /politica|cancelacion|cambio de fecha/.test(reserveQuery)){ showReservationPolicy(); return; }
     var priceQuery = normalize(val), priceUI = UI[getLang()] || UI.es;
@@ -721,5 +747,6 @@
   }
 
   // Mostrar bubble 2s después de cargar
-  setTimeout(showBubble, 2000);
+  if (location.hash === "#abrir-zoyi") window.abrirZoyi();
+  setTimeout(function(){ if(!widget.classList.contains("open"))showBubble(); }, 2000);
 })();

@@ -50,8 +50,8 @@ window.ZOYEN_SEO_CONFIG = {
   },
   "carretera-austral.html": {
     title: "Carretera Austral | Zoyen Turismo",
-    description: "Carretera Austral de 8 días / 7 noches por Perito Moreno, Los Antiguos, Cochrane, Puerto Río Tranquilo y Capillas de Mármol.",
-    keywords: "Carretera Austral, tour Patagonia 8 días, Zoyen Turismo, Cueva de las Manos, Los Antiguos, Ruta Escénica 41, Cochrane, Puerto Río Tranquilo, Capillas de Mármol",
+    description: "Carretera Austral 2027 en 9 días / 8 noches desde Comodoro Rivadavia. Caleta Tortel, Laguna San Rafael, Capillas de Mármol y Coyhaique.",
+    keywords: "Carretera Austral, tour Patagonia 9 días, Zoyen Turismo, Laguna San Rafael, Caleta Tortel, Coyhaique, Cochrane, Puerto Río Tranquilo, Capillas de Mármol",
     image: "assets/capillas-hero-wide.jpg"
   },
   "santa-cruz-inexplorada.html": {
