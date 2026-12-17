@@ -15,7 +15,7 @@
 <script src="seo-config.js?v=20260706-1"></script><script defer src="seo-runtime.js?v=20260706-1"></script>
 <link href="https://fonts.googleapis.com/css2family=DM+Serif+Display:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@media(min-width:901px){.page-hero{background:#1a1410!important}.page-hero-bg{background-size:cover!important;background-position:center 52%!important;background-repeat:no-repeat!important;transform:none!important;animation:none!important}.page-hero-overlay{background:linear-gradient(90deg,rgba(26,20,16,.82),rgba(26,20,16,.42) 55%,rgba(26,20,16,.18))!important}.page-hero-title{text-shadow:0 2px 12px rgba(26,20,16,.82)!important}.hero-tag{background:rgba(26,20,16,.82)!important;color:#fff!important}.breadcrumb,.breadcrumb a{color:#fff!important}}
+@media(min-width:901px){.page-hero{background:#1a1410!important}.page-hero-bg{background-size:cover!important;background-position:36% center!important;background-repeat:no-repeat!important;transform:none!important;animation:none!important}.page-hero-overlay{background:linear-gradient(90deg,rgba(26,20,16,.82),rgba(26,20,16,.42) 55%,rgba(26,20,16,.18))!important}.page-hero-title{text-shadow:0 2px 12px rgba(26,20,16,.82)!important}.hero-tag{background:rgba(26,20,16,.82)!important;color:#fff!important}.breadcrumb,.breadcrumb a{color:#fff!important}}
 .ham-btn { display: none; }
 
 /* Fix: el menu de links no entra en pantallas de notebook (901px-1850px), se superpone con moneda/idioma y botones */
@@ -102,14 +102,17 @@ body > nav:not(.breadcrumb):not(.mobile-drawer) {
 .nav-cta-btn:hover { background: var(--ember-dim); }
 
 .page-hero { position: relative; height: 65vh; min-height: 480px; display: flex; align-items: flex-end; padding-bottom: 4rem; overflow: hidden; }
-.page-hero-bg {
-  position: absolute; inset: 0;
-  background-image: url('assets/capillas.jpg?v=20261216-2');
-  background-size: cover; background-position: center; filter: brightness(1.18) contrast(.96) saturate(1.05);
-  transform: scale(1.005); animation: heroZoom 12s ease-out forwards;
+ .page-hero-bg {
+  position:absolute; inset:0; background:url('assets/capillas-hero-wide.jpg') 36% center / cover no-repeat;
 }
-@keyframes heroZoom { to { transform: scale(1); } }
-.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(26,20,16,0) 0%, rgba(26,20,16,.08) 44%, rgba(26,20,16,.20) 100%); }
+.page-hero-overlay {position:absolute; inset:0; background:linear-gradient(90deg,rgba(20,16,12,.78),transparent 55%),linear-gradient(transparent 60%,rgba(20,16,12,.44));}
+.page-hero.page-hero {height: max(490px,32.64vw);padding-bottom:2rem;}
+@media(max-width:900px){
+  body section.page-hero.page-hero {height:auto!important;min-height:0!important;padding:calc(68px + 66.5vw) 0 1.6rem!important;background:var(--dark,#191511)}
+  body .page-hero .page-hero-bg {top:68px;height:66.5vw;background:url('assets/capillas.jpg') center / contain no-repeat;}
+  body .page-hero .page-hero-overlay {top:68px;height:66.5vw;background:linear-gradient(transparent 85%,var(--dark,#191511));}
+  body .page-hero .page-hero-content {padding:1rem 5vw 0!important;width:100%;}
+}
 .page-hero-content { position: relative; z-index: 2; padding: 0 4vw; color: var(--cream); animation: fadeUp .9s .3s both; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
 .page-hero-eyebrow { font-size: .88rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--ember); margin-bottom: .8rem; display: inline-flex; align-items: center; gap: 10px; }
